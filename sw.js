@@ -1,8 +1,8 @@
 /* Offline support. Bump VERSION whenever any file changes (tools/build_data.py does it for data updates),
    so phones fetch the new list and offer to reload. */
-var VERSION = 'finch-2026-11-06-7a55fa4e';
+var VERSION = 'finch-2026-12-01-44c7aaf3';
 var FILES = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'js/data.js', 'manifest.webmanifest',
+  './', 'index.html', 'css/app.css', 'js/app.js', 'js/data.js', 'js/wall.js', 'manifest.webmanifest',
   'fonts/Poppins-Light.ttf', 'fonts/Poppins-LightItalic.ttf', 'fonts/Poppins-Medium.ttf',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];

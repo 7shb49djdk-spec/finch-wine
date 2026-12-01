@@ -291,3 +291,147 @@ ol.lessons .t small { font-size: 13px; color: var(--muted); }
 .lesson section h3 { margin: 0 0 6px; font-size: 17px; }
 .lesson section p { margin: 0; font-size: 15.5px; line-height: 1.55; }
 a.wl { color: var(--accent); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* ---------- the display wall (Shelves). Drawing styles are the Cellar Book's cellar map. ---------- */
+:root { --changed: #B2741B; --scrim: rgba(20, 28, 24, .38);
+  --sh-white: #D9C77A; --sh-rose: #DE9AAA; --sh-red: #7A2236; --sh-spark: #8FA7B8; --sh-sweet: #B8742A;
+  --cm-wall-top: #FCF8F1; --cm-wall-bot: #EEE4D3; --cm-oak: #BC9E76; --cm-oak-d: #9C7E58; --cm-brass: #B08D57; --cm-ghost: #BDB2A0;
+  --cm-label: #F5EFE2; --cm-plate: #FFFFFF; --cm-rim: rgba(0, 0, 0, .28); --cm-shine: rgba(255, 255, 255, .34); --cm-reflect: rgba(255, 255, 255, .16); }
+@media (prefers-color-scheme: dark) { :root { --changed: #E2B663; --scrim: rgba(0, 0, 0, .55);
+  --sh-white: #CDB866; --sh-rose: #D38B9C; --sh-red: #B9506A; --sh-spark: #9DB4C4; --sh-sweet: #D08A3C;
+  --cm-wall-top: #2C2721; --cm-wall-bot: #1B1814; --cm-oak: #7C6649; --cm-oak-d: #5E4C36; --cm-brass: #A48552; --cm-ghost: #5E574C;
+  --cm-label: #E7DFCB; --cm-plate: #24211C; --cm-rim: rgba(255, 255, 255, .16); --cm-shine: rgba(255, 255, 255, .22); --cm-reflect: rgba(255, 255, 255, .05); } }
+.cm-navwrap { min-width: 0; }
+.cm-nav { display: block; width: 100%; height: auto; }
+.cm-navbay { cursor: pointer; }
+.cm-navframe { fill: var(--cm-wall-bot); stroke: var(--cm-oak); stroke-width: 2; }
+.cm-navbay.cur .cm-navframe { stroke: var(--accent); stroke-width: 3; }
+.cm-navbay:focus-visible { outline: none; }
+.cm-navbay:focus-visible .cm-navframe { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 4 3; }
+.cm-navslot { fill: var(--cm-ghost); opacity: .9; }
+.cm-navslot.empty { fill: none; stroke: var(--cm-ghost); stroke-dasharray: 2 2; }
+.cm-navslot.sec-white { fill: var(--sh-white); } .cm-navslot.sec-rose { fill: var(--sh-rose); } .cm-navslot.sec-red { fill: var(--sh-red); }
+.cm-navslot.sec-sparkling { fill: var(--sh-spark); } .cm-navslot.sec-sweet { fill: var(--sh-sweet); }
+.cm-navslot.dim { opacity: .18; }
+.cm-navslot.hit { stroke: var(--ink); stroke-width: 1.5; }
+.cm-navslot.sel { stroke: var(--accent); stroke-width: 2.5; }
+.cm-navlab { font: 500 11px var(--display); letter-spacing: .1em; text-transform: uppercase; fill: var(--muted); }
+.cm-navbay.cur .cm-navlab { fill: var(--accent); }
+.cm-mapwrap { min-width: 0; }
+.cm-svg { display: block; width: 100%; height: auto; }
+.cm-frame { fill: var(--cm-oak); stroke: var(--cm-oak-d); stroke-width: 1.5; }
+.cm-l0 { stop-color: var(--cm-wall-top); } .cm-l1 { stop-color: var(--cm-wall-bot); }
+.cm-board { fill: var(--cm-oak-d); } .cm-board.rail { fill: var(--cm-oak); stroke: var(--cm-oak-d); stroke-width: 1; }
+.cm-stile { fill: var(--cm-oak); }
+.cm-handle { fill: var(--cm-brass); }
+.cm-reflect { fill: var(--cm-reflect); pointer-events: none; }
+.cm-zone { font-family: var(--display); font-weight: 500; letter-spacing: .14em; fill: var(--accent); }
+.cm-glass { stroke: var(--cm-rim); stroke-width: .7; }
+.cm-label { fill: var(--cm-label); }
+.cm-shine { fill: var(--cm-shine); }
+.cm-back { opacity: .62; }
+.cm-ghost { fill: none; stroke: var(--cm-ghost); stroke-width: 1; stroke-dasharray: 2.5 2.5; }
+.cm-plate { fill: var(--cm-plate); stroke: color-mix(in srgb, var(--cm-oak-d) 40%, transparent); stroke-width: .8; }
+.cm-plate.empty { fill: none; stroke: none; }
+.cm-ptext { font-family: var(--body); font-weight: 600; fill: var(--ink); }
+.cm-ptext.empty { font-weight: 400; fill: var(--muted); }
+.cm-count { font-family: var(--body); font-weight: 600; fill: #FFFFFF; }
+.cm-slot { cursor: pointer; outline: none; transition: opacity .15s; }
+.cm-hl { fill: transparent; stroke: none; }
+.cm-slot:hover .cm-hl { fill: color-mix(in srgb, var(--ink) 5%, transparent); }
+.cm-slot:focus-visible .cm-hl { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; }
+.cm-slot.is-hit .cm-hl { fill: color-mix(in srgb, var(--changed) 13%, transparent); stroke: var(--changed); stroke-width: 2; }
+.cm-slot.is-dim { opacity: .26; }
+.cm-slot.is-sel .cm-hl { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent); stroke-width: 2.5; }
+.cm-slot.is-sel .cm-plate { stroke: var(--accent); stroke-width: 1.5; }
+.cm-slot.is-target .cm-hl { stroke: var(--changed); stroke-width: 1.5; stroke-dasharray: 4 3; }
+@media (prefers-reduced-motion: reduce) { .cm-slot { transition: none; } }
+.cm-ltext { pointer-events: none; }
+.cm-caps { font-family: var(--body); font-weight: 700; letter-spacing: .03em; }
+.cm-script { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 600; }
+.cm-lsub { font-family: var(--body); font-weight: 500; }
+.cm-lvin { font-family: var(--body); font-weight: 600; letter-spacing: .06em; }
+.cm-serif { font-family: Georgia, 'Times New Roman', serif; font-weight: 600; }
+.cm-lf { pointer-events: none; }
+.cm-lf-serif { font-family: Georgia, 'Times New Roman', serif; }
+.cm-lf-script { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+.cm-lf-sans { font-family: var(--body); font-weight: 500; }
+.cm-lf-caps { font-family: var(--body); font-weight: 700; letter-spacing: .02em; }
+.cm-bt { cursor: zoom-in; }
+.cm-bigsvg { display: block; max-width: 100%; height: auto; }
+.cm-mapwrap { overflow-x: auto; overscroll-behavior-x: contain; margin-inline: -4px; padding: 0 4px 4px; }
+.cm-mapwrap .cm-svg { width: auto; max-width: none; }
+.cm-mini { display: block; }
+.cm-icon { display: block; }
+
+.tabbar.n5 { grid-template-columns: repeat(5, 1fr); }
+.tabbar.n5 a { font-size: 10px; }
+.badge.spec { background: color-mix(in srgb, #8A5A9E 16%, var(--surface)); color: color-mix(in srgb, #8A5A9E 85%, var(--ink)); }
+.wrow .where { grid-column: 1 / -1; font-size: 12.5px; color: var(--accent); }
+.callout.wallcall { margin: 6px 0 14px; }
+
+/* the wall page */
+.wnav { margin: 14px 0 6px; }
+.wbayh { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 6px 0 10px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 9px; background: var(--band); border: 1px solid var(--line); }
+.seg button { appearance: none; border: 0; background: transparent; padding: 8px 11px; min-height: 38px; border-radius: 7px; font: 500 13px/1 var(--display); color: var(--ink-2); cursor: pointer; }
+.seg button small { font: 400 11px/1 var(--body); color: var(--muted); margin-left: 2px; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+.seg.zoom button { padding-inline: 9px; }
+.wres { list-style: none; margin: 10px 0 4px; padding: 4px; display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.wres li.more { padding: 6px 10px; font-size: 13px; color: var(--muted); }
+.wres button, .wbay button { appearance: none; width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left;
+  padding: 7px 8px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.wres button:hover, .wbay button:hover { background: var(--band); }
+.wbay button.on { background: var(--accent-soft); }
+.wres .cm-icon, .wbay .cm-icon { justify-self: center; height: 40px; width: auto; }
+.wres .nm, .wbay .nm { display: grid; min-width: 0; }
+.wres .nm b, .wbay .nm b { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.wres .nm small, .wbay .nm small { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.wres .at { font-size: 13px; color: var(--accent); text-align: right; max-width: 42vw; }
+.wbay .at { display: grid; text-align: right; font-size: 14px; }
+.wbay .at small { color: var(--muted); font-size: 12px; }
+.wshelf { margin: 16px 0 4px; font: 500 12px/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.wbay { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-top: 1px solid var(--line); }
+.wbay li.empty-slot { padding: 8px 10px; font-size: 13px; color: var(--muted); }
+.wallat { margin-top: 22px; }
+.wcardwrap:empty { display: none; }
+.wcard { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: end; margin: 12px 0 6px; padding: 16px;
+  background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); box-shadow: 0 10px 28px -16px rgba(0, 0, 0, .4); }
+.wcard .wbottle { display: grid; place-items: end center; padding: 8px 10px 0; border-radius: 8px; background: linear-gradient(var(--cm-wall-top), var(--cm-wall-bot)); }
+.wcard h2 { margin: 6px 0 2px; font: 500 19px/1.25 var(--display); text-wrap: balance; padding-right: 28px; }
+.wcard .ap { margin: 0; color: var(--muted); font-size: 13.5px; }
+.wprices { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; }
+.wprices span { display: grid; }
+.wprices small { font: 500 10.5px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.wprices b { font-size: 18px; }
+.wwhere { margin: 10px 0 0; font-size: 15px; }
+.wsell { margin: 8px 0 12px; font-style: italic; color: var(--ink-2); font-size: 14.5px; }
+.wclose { position: absolute; top: 6px; right: 6px; width: 38px; height: 38px; border: 0; border-radius: 8px; background: none; font-size: 22px; line-height: 1; color: var(--ink-2); cursor: pointer; }
+.wclose:hover { background: var(--band); }
+@media (max-width: 520px) {
+  .wcard { position: sticky; bottom: calc(var(--tabbar) + var(--safe-b) + 8px); z-index: 5; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .wcard .wbottle svg { width: 74px; height: auto; }
+  .wcard h2 { font-size: 16.5px; }
+  .wsell { display: none; }
+}
+
+/* a wine's page: the bottle and its place */
+.wine-h.has-bottle { position: relative; padding-right: 96px; }
+.wine-bottle { position: absolute; right: 14px; bottom: 74px; display: block; }
+.wine-bottle .cm-icon { height: 150px; width: auto; }
+@media (max-width: 420px) { .wine-h.has-bottle { padding-right: 70px; } .wine-bottle { right: 8px; } .wine-bottle .cm-icon { height: 112px; } }
+.onwall { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; margin: 14px 0; padding: 12px 14px; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); }
+.onwall.none { display: block; border-left-color: var(--line); }
+.onwall .k { display: block; font: 500 11px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.onwall .txt { font-size: 15px; line-height: 1.45; }
+.onwall .txt small { color: var(--muted); }
+.onwall .plate { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.onwall .go { display: block; margin-top: 6px; font: 500 13px/1 var(--display); color: var(--accent); }
+.onwall p { margin: 0; color: var(--muted); }
+.lessonbay { display: flex; gap: 14px; align-items: center; margin: 6px 0 16px; text-decoration: none; color: var(--accent); font: 500 14px/1.2 var(--display); }
+.face .fbottle { display: grid; place-items: end center; margin: 8px auto 4px; padding: 6px 14px 0; border-radius: 8px; background: linear-gradient(var(--cm-wall-top), var(--cm-wall-bot)); }
+.face .fbottle svg { height: 170px; width: auto; }
+.face .fmini { display: block; margin: 8px 0 6px; }
+.wcard h2 { text-transform: none; letter-spacing: normal; color: var(--ink); }

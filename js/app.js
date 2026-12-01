@@ -22,7 +22,12 @@
     get: function (k, d) { try { var v = localStorage.getItem('finch.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem('finch.' + k, JSON.stringify(v)); } catch (e) { /* private mode: progress is just not kept */ } }
   };
+  var WL = window.FinchWall;
+  function placesOf(id) { return WL ? (WL.places().byId[id] || []) : []; }
+  function whereText(p) { return 'Bay ' + p.bay + ' · ' + p.where; }
+  function whereShort(p) { return 'Bay ' + p.bay + ' · ' + p.where.replace(/, (lanes?|left|right).*$/, ''); }
   function badge(w) {
+    if (w.special) return '<span class="badge spec">Off the menu</span>' + (w.glass ? '<span class="badge btg">By the glass</span>' : '');
     if (w.pour === 'COR') return '<span class="badge cor">◆ Coravin</span>';
     if (w.pour === 'Y') return '<span class="badge btg">By the glass</span>';
     return '';
@@ -46,10 +51,11 @@
     ref: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
     courses: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9v5c0 1.5 2.2 3 5 3s5-1.5 5-3V9"/>',
     quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/>',
-    cards: '<rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v14"/>'
+    cards: '<rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v14"/>',
+    wall: '<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M12 3v18"/><path d="M6.5 9V6.5M8.5 9V6M15 15v-2.5M17.5 15v-3"/>'
   };
   var TABS = {
-    info: [['#info', 'wines', 'Wines'], ['#info-glass', 'glass', 'By the glass'], ['#info-guests', 'guests', 'Guests'], ['#info-ref', 'ref', 'Reference']],
+    info: [['#info', 'wines', 'Wines'], ['#info-wall', 'wall', 'Shelves'], ['#info-glass', 'glass', 'By the glass'], ['#info-guests', 'guests', 'Guests'], ['#info-ref', 'ref', 'Reference']],
     train: [['#train', 'courses', 'Courses'], ['#train-quiz', 'quiz', 'Quizzes'], ['#train-cards', 'cards', 'Flashcards']]
   };
   function drawChrome(mode, tab) {
@@ -78,6 +84,7 @@
         switch (p[1]) {
           case 'wine': tab = 'wines'; view = winePage(p[2]); break;
           case 'glass': tab = 'glass'; view = glassPage(); break;
+          case 'wall': tab = 'wall'; view = wallPage(p[2]); break;
           case 'guests': tab = 'guests'; view = guestsPage(); break;
           case 'ref': tab = 'ref'; view = refPage(p[2], p[3]); break;
           default: tab = 'wines'; view = winesPage();
@@ -111,9 +118,10 @@
   var listState = { q: '', f: 'all', p: '' };
   var FILTERS = [['all', 'All'], ['glass', 'By the glass'], ['cor', 'Coravin'], ['sparkling', 'Sparkling'], ['white', 'White'],
     ['rose', 'Rosé'], ['red', 'Red'], ['sweet', 'Dessert'], ['u100', 'Under £100']];
+  if (D.wines.some(function (w) { return w.special; })) FILTERS.push(['special', 'Off the menu']);
   function hay(w) {
     if (!w._hay) w._hay = norm([w.name, w.short, w.menuName, w.appellation, w.region, w.grape, w.grapes, w.vintage, SEC[w.section],
-      w.style.profile, w.note, w.sell, w.flag, w.taste, w.story, w.site, w.making, w.fact, w.food.join(' ')].join(' '));
+      w.style.profile, w.note, w.sell, w.flag, w.taste, w.story, w.site, w.making, w.fact, w.food.join(' '), w.special ? 'off the menu special' : ''].join(' '));
     return w._hay;
   }
   function matches(w) {
@@ -121,6 +129,7 @@
     if (f === 'glass' && !w.glass) return false;
     if (f === 'cor' && w.pour !== 'COR') return false;
     if (f === 'u100' && !(w.bottle < 100)) return false;
+    if (f === 'special' && !w.special) return false;
     if (SEC[f] && w.section !== f) return false;
     if (listState.p && w.style.profile !== listState.p) return false;
     if (!listState.q) return true;
@@ -132,6 +141,7 @@
     return '<li><a class="wrow' + rowClass(w) + '" href="' + wineHref(w.id) + '"><span class="nm">' + esc(w.name) + '</span>' +
       '<span class="ap">' + esc(w.appellation) + ' · ' + esc(w.vintage) + '</span>' +
       '<span class="tags">' + badge(w) + (w.style.profile ? '<span class="badge soft">' + esc(w.style.profile) + '</span>' : '') + '</span>' +
+      '<span class="where">' + (placesOf(w.id)[0] ? esc(whereShort(placesOf(w.id)[0])) : 'Not on the wall') + '</span>' +
       '<span class="pr">' + pr + '</span></a></li>';
   }
   function listHtml() {
@@ -168,6 +178,7 @@
     };
     var profiles = D.profiles.filter(function (p) { return D.wines.some(function (w) { return w.style.profile === p.key; }); });
     return '<p class="eyebrow">Info · The wine bible</p><h1>Every wine we pour</h1>' +
+      '<a class="callout wallcall" href="#info-wall"><b>Find a bottle on the wall</b><span>The shelves, drawn as they stand ›</span></a>' +
       '<div class="search">' + ICON_SEARCH + '<input id="q" type="search" placeholder="Search a wine, grape, region or dish" autocomplete="off" value="' + esc(listState.q) + '" aria-label="Search the wine list"></div>' +
       '<div class="chips" role="group" aria-label="Filter">' + FILTERS.map(function (f) {
         return '<button type="button" class="chip" data-f="' + f[0] + '" aria-pressed="' + (listState.f === f[0]) + '">' + esc(f[1]) + '</button>';
@@ -208,9 +219,10 @@
     var prev = D.wines[w.idx - 1], next = D.wines[w.idx + 1];
     var menuLine = w.menuName && norm(w.menuName) !== norm(w.name.replace(/,/g, '')) ? '<div class="ap">On the menu as <b>' + esc(w.menuName) + '</b></div>' : '';
     return '<a class="back" href="#info">‹ All wines</a>' +
-      '<div class="wine-h' + rowClass(w) + '"><p class="eyebrow">' + esc(SEC[w.section]) + ' · ' + esc(w.region) + '</p>' + badge(w) +
+      '<div class="wine-h' + rowClass(w) + (WL ? ' has-bottle' : '') + '">' + (WL ? '<a class="wine-bottle" href="#info-wall-' + w.id + '" aria-label="Show it on the wall">' + WL.icon(w.id, 132) + '</a>' : '') + '<p class="eyebrow">' + esc(SEC[w.section]) + ' · ' + esc(w.region) + '</p>' + badge(w) +
       '<h1>' + esc(w.name) + '</h1><div class="ap">' + esc(w.appellation) + ' · ' + esc(w.vintage) + (w.size ? ' · ' + esc(w.size) : '') + '</div>' + menuLine +
       (w.menuNote ? '<div class="ap muted">' + esc(w.menuNote) + '</div>' : '') + priceTiles(w) + '</div>' +
+      wallBlock(w) +
       '<div class="sell"><div class="k">Sell it</div><p>' + esc(w.sell) + '</p></div>' +
       (w.flag ? '<div class="flag"><b>Good to know</b>' + esc(w.flag) + '</div>' : '') +
       facts(w) +
@@ -224,10 +236,145 @@
       more('The vineyard', w.site ? '<p>' + esc(w.site) + '</p>' : '') +
       more('How it is made', w.making ? '<p>' + esc(w.making) + '</p>' : '') +
       more('The vintage', w.vintageNote ? '<p>' + esc(w.vintageNote) + '</p>' : '') +
-      more('On the display wall', w.shelf.length ? '<ul class="shelf">' + w.shelf.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') +
       more('Sources', w.sources && w.sources.length ? '<ul class="src">' + w.sources.map(function (u) { return '<li><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70)) + '</a></li>'; }).join('') + '</ul>' : '') +
       '<div class="pager">' + (prev ? '<a href="' + wineHref(prev.id) + '"><span>‹ Previous</span>' + esc(prev.short) + '</a>' : '<i></i>') +
       (next ? '<a class="next" href="' + wineHref(next.id) + '"><span>Next ›</span>' + esc(next.short) + '</a>' : '<i></i>') + '</div>';
+  }
+
+  function wallBlock(w) {
+    if (!WL) return '';
+    var ps = placesOf(w.id);
+    if (!ps.length) return '<div class="onwall none"><div class="k">On the wall</div><p>Not on the display wall.</p></div>';
+    var p = ps[0];
+    return '<a class="onwall" href="#info-wall-' + w.id + '"><span class="mini">' + WL.mini(p.bay, p.key, p.bay === '1' ? 64 : 104) + '</span>' +
+      '<span class="txt"><span class="k">On the wall</span>' + ps.map(function (q) {
+        var n = (q.wines.filter(function (x) { return x.id === w.id; })[0] || {}).n;
+        return '<b>Bay ' + q.bay + '</b> · ' + esc(q.where) + (n ? ' <small>' + Math.round(n) + ' bottles</small>' : '');
+      }).join('<br>') + (WL.name(w.id) !== w.short ? '<span class="plate">Name plate: ' + esc(WL.name(w.id)) + '</span>' : '') +
+      '<span class="go">Show on the wall ›</span></span></a>';
+  }
+
+  /* ---------- the display wall ---------- */
+  var WS = { bay: store.get('wallBay', '2'), q: '', sel: null, zoom: store.get('wallZoom', 1) };
+  function wallHits() {
+    var q = norm(WS.q).trim();
+    if (q.length < 2) return null;
+    var hits = {}, n = 0;
+    D.wines.forEach(function (w) {
+      var h = norm([WL.name(w.id), w.name, w.short, w.appellation, w.region, w.grape, w.vintage, SEC[w.section]].join(' '));
+      if (q.split(/\s+/).every(function (t) { return h.indexOf(t) >= 0; })) { hits[w.id] = 1; n++; }
+    });
+    return n ? hits : {};
+  }
+  function wallCard() {
+    var w = WS.sel && byId[WS.sel];
+    if (!w) return '';
+    var ps = placesOf(w.id), pr = [];
+    if (w.glass) pr.push([w.glassMl + 'ml', w.glass]);
+    pr.push([bottleLabel(w), w.bottle]);
+    return '<div class="wcard" role="dialog" aria-label="' + esc(w.name) + '"><button type="button" class="wclose" data-w="close" aria-label="Close">×</button>' +
+      '<div class="wbottle">' + WL.big(w.id, 150) + '</div><div class="wtxt"><p class="eyebrow">' + esc(SEC[w.section]) + '</p>' + badge(w) +
+      '<h2>' + esc(w.name) + '</h2><p class="ap">' + esc(w.appellation) + ' · ' + esc(w.vintage) + '</p>' +
+      '<p class="wprices">' + pr.map(function (x) { return '<span><small>' + esc(x[0]) + '</small><b>' + gbp(x[1]) + '</b></span>'; }).join('') + '</p>' +
+      '<p class="wwhere">' + (ps.length ? ps.map(function (q) { return '<b>Bay ' + q.bay + '</b> · ' + esc(q.where); }).join('<br>') : 'Not on the display wall.') + '</p>' +
+      '<p class="wsell">' + esc(w.sell) + '</p><a class="btn primary" href="' + wineHref(w.id) + '">Open the wine ›</a></div></div>';
+  }
+  function wallResults(hits) {
+    if (!hits) return '';
+    var ws = D.wines.filter(function (w) { return hits[w.id]; });
+    if (!ws.length) return '<p class="empty">No wine on the list matches that.</p>';
+    return '<ul class="wres">' + ws.slice(0, 12).map(function (w) {
+      var p = placesOf(w.id)[0];
+      return '<li><button type="button" data-w="pick" data-id="' + w.id + '">' + WL.icon(w.id, 34) + '<span class="nm"><b>' + esc(WL.name(w.id)) + '</b><small>' + esc(w.name) + '</small></span>' +
+        '<span class="at">' + (p ? esc(whereShort(p)) : 'Not on the wall') + '</span></button></li>';
+    }).join('') + (ws.length > 12 ? '<li class="more">and ' + (ws.length - 12) + ' more: type a little more</li>' : '') + '</ul>';
+  }
+  function wallBayList(bay) {
+    var P = WL.places(), out = '', last = null;
+    P.slots.filter(function (p) { return p.bay === bay; }).forEach(function (p) {
+      var lab = p.where.replace(/, (lanes?|left|right).*$/, '');
+      if (lab !== last) { if (last !== null) out += '</ul>'; out += '<h3 class="wshelf">' + esc(lab) + '</h3><ul class="wbay">'; last = lab; }
+      if (!p.wines.length) { out += '<li class="empty-slot">' + esc(p.where.replace(lab, '').replace(/^, /, '') || 'Empty') + ': empty</li>'; return; }
+      p.wines.forEach(function (x) {
+        var w = byId[x.id];
+        out += '<li><button type="button" data-w="pick" data-id="' + x.id + '"' + (WS.sel === x.id ? ' class="on"' : '') + '>' + WL.icon(x.id, 34) +
+          '<span class="nm"><b>' + esc(WL.name(x.id)) + '</b><small>' + esc(w.name) + ' · ' + esc(w.vintage) + '</small></span>' +
+          '<span class="at"><b>' + gbp(w.bottle) + '</b><small>' + esc(p.where.replace(lab, '').replace(/^, /, '') || Math.round(x.n) + ' bottles') + '</small></span></button></li>';
+      });
+    });
+    return out + (last !== null ? '</ul>' : '');
+  }
+  function wallPage(arg) {
+    if (!WL) return '<p>The wall map is not available.</p>';
+    if (arg && byId[arg]) { WS.sel = arg; var p0 = placesOf(arg)[0]; if (p0) WS.bay = p0.bay; }
+    else if (arg && /^[1-4]$/.test(arg)) WS.bay = arg;
+    var off = D.wines.filter(function (w) { return !placesOf(w.id).length; });
+    after = function () {
+      var inp = document.getElementById('wq');
+      inp.addEventListener('input', function () { WS.q = inp.value; drawWall(false); });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        var b = document.querySelector('.wres [data-w="pick"]'); if (b) { e.preventDefault(); b.click(); inp.blur(); }
+      });
+      document.getElementById('wallroot').addEventListener('click', wallClick);
+      document.getElementById('wallroot').addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-cm]')) { e.preventDefault(); wallClick(e); }
+      });
+      drawWall(!!arg);
+      window.addEventListener('resize', wallResize);
+    };
+    return '<p class="eyebrow">Info · The display wall</p><h1>Where every bottle is</h1>' +
+      '<p class="lede">The wall as Simon has laid it out in the Cellar Book. Tap a bottle or a name plate to see what it is, or search to light it up.</p>' +
+      '<div class="search">' + ICON_SEARCH + '<input id="wq" type="search" placeholder="Find a bottle: name, producer, region…" autocomplete="off" value="' + esc(WS.q) + '" aria-label="Find a bottle on the wall"></div>' +
+      '<div id="wallroot"><div id="wres"></div><div id="wnav" class="wnav"></div><div id="wbayh" class="wbayh"></div><div id="wmap" class="cm-mapwrap"></div><div id="wcard" class="wcardwrap"></div><div id="wlist"></div></div>' +
+      (off.length ? '<h2>Not on the display wall</h2><p class="small muted">On the list, but not drawn on the wall.</p><div class="picks">' + off.map(function (w) { return pickChip(w.id, w.glass ? 'g' : 'b'); }).join('') + '</div>' : '') +
+      '<p class="small muted wallat">Wall layout from the Cellar Book' + (D.wallAt ? ', ' + esc(fmtDate(D.wallAt)) : '') + '. Bottles are drawings, matched to Simon’s video of the wall where they have been seen.</p>';
+  }
+  function wallResize() {
+    if (!document.getElementById('wmap')) { window.removeEventListener('resize', wallResize); return; }
+    clearTimeout(wallResize.t); wallResize.t = setTimeout(function () { drawWall(false); }, 150);
+  }
+  function drawWall(scroll) {
+    var root = document.getElementById('wallroot'); if (!root) return;
+    var hits = wallHits(), P = WL.places();
+    WL.state.bay = WS.bay; WL.state.sel = WS.sel; WL.state.hits = hits;
+    var Wd = Math.max(300, Math.min(788, document.getElementById('main').clientWidth - 32));
+    document.getElementById('wres').innerHTML = wallResults(hits);
+    document.getElementById('wnav').innerHTML = WL.nav(Wd);
+    var count = function (b) { return P.slots.filter(function (p) { return p.bay === b; }).reduce(function (t, p) { return t + p.wines.reduce(function (u, x) { return u + x.n; }, 0); }, 0); };
+    document.getElementById('wbayh').innerHTML = '<div class="seg" role="group" aria-label="Bay">' + ['1', '2', '3', '4'].map(function (b) {
+      return '<button type="button" data-w="bay" data-bay="' + b + '" aria-pressed="' + (WS.bay === b) + '">Bay ' + b + ' <small>' + Math.round(count(b)) + '</small></button>';
+    }).join('') + '</div><div class="seg zoom" role="group" aria-label="Size">' + [1, 1.5, 2].map(function (z) {
+      return '<button type="button" data-w="zoom" data-z="' + z + '" aria-pressed="' + (WS.zoom === z) + '">' + (z === 1 ? 'Fit' : z + '×') + '</button>';
+    }).join('') + '</div>';
+    var map = document.getElementById('wmap');
+    map.innerHTML = WL.bay(WS.bay, Math.round(Wd * WS.zoom));
+    document.getElementById('wcard').innerHTML = wallCard();
+    document.getElementById('wlist').innerHTML = '<h2>Bay ' + WS.bay + ', top to bottom</h2>' + wallBayList(WS.bay);
+    if (scroll && WS.sel) {
+      var el = map.querySelector('.cm-slot.is-sel');
+      if (el && el.scrollIntoView) setTimeout(function () { el.scrollIntoView({ block: 'center', inline: 'center' }); }, 30);
+    }
+  }
+  function wallSelect(id) {
+    WS.sel = id; var p = placesOf(id)[0];
+    if (p && p.bay !== WS.bay) { WS.bay = p.bay; store.set('wallBay', WS.bay); }
+    try { history.replaceState(null, '', '#info-wall-' + id); } catch (e) { /* fine */ }
+    drawWall(true);
+  }
+  function wallClick(e) {
+    var t = e.target.closest('[data-w], .cm-bt, [data-cm]');
+    if (!t) return;
+    if (t.classList.contains('cm-bt')) { wallSelect(t.getAttribute('data-wid')); return; }
+    var k = t.getAttribute('data-w') || t.getAttribute('data-cm');
+    if (k === 'pick') wallSelect(t.getAttribute('data-id'));
+    else if (k === 'close') { WS.sel = null; try { history.replaceState(null, '', '#info-wall'); } catch (e2) { /* fine */ } drawWall(false); }
+    else if (k === 'bay') { WS.bay = t.getAttribute('data-bay'); store.set('wallBay', WS.bay); drawWall(false); }
+    else if (k === 'zoom') { WS.zoom = Number(t.getAttribute('data-z')); store.set('wallZoom', WS.zoom); drawWall(false); }
+    else if (k === 'slot') {
+      var slot = WL.places().slots.filter(function (p) { return p.key === t.getAttribute('data-key'); })[0];
+      if (slot && slot.wines.length) wallSelect(slot.wines[0].id);
+    }
   }
 
   function glassPage() {
@@ -349,6 +496,7 @@
       after = function () { var b = document.getElementById('inst'); if (b && installEvt) { b.hidden = false; b.onclick = function () { installEvt.prompt(); }; } };
       return back + '<p class="eyebrow">Reference</p><h1>About this app</h1><div class="about">' +
         '<p><b>Info</b> is the wine bible: every wine, the glass list, what to offer guests and the house rules. <b>Training</b> is where you learn: short courses on tasting, styles, grapes and regions, then quizzes and flashcards.</p>' +
+        '<p><b>Shelves</b> draws the display wall as it stands: search a wine to see where it is, and every wine page shows its place.</p>' +
         '<p>Prices, vintages, what is poured by the glass and where each bottle sits on the wall come from the Cellar Book, taken on <b>' + esc(fmtDate(D.takenAt)) + '</b>. Vintages change as bins run out, so always read the label.</p>' +
         '<div class="install"><b>Put it on your phone</b><span><b>iPhone:</b> open this page in Safari, tap Share, then “Add to Home Screen”.</span><span><b>Android:</b> open it in Chrome, tap ⋮, then “Install app” or “Add to Home screen”.</span><button id="inst" class="btn primary" hidden>Install the app</button></div>' +
         '<p>Once it has been opened, the app works without a connection. When the list changes, the new version downloads the next time you open the app online, and a message offers to reload.</p>' +
@@ -430,6 +578,7 @@
     var ws = lessonWines(l);
     var i = c.lessons.indexOf(l), nextL = c.lessons[i + 1];
     return '<a class="back" href="#train-course-' + c.id + '">‹ ' + esc(c.title) + '</a><p class="eyebrow">Lesson ' + (i + 1) + ' of ' + c.lessons.length + '</p><h1>' + esc(l.title) + '</h1>' +
+      (WL && /^bay[1-4]$/.test(l.id) ? '<a class="lessonbay" href="#info-wall-' + l.id.slice(3) + '">' + WL.mini(l.id.slice(3), null, l.id === 'bay1' ? 80 : 150) + '<span>See bay ' + l.id.slice(3) + ' drawn ›</span></a>' : '') +
       '<div class="lesson">' + l.cards.map(function (k) { return '<section><h3>' + esc(k.h) + '</h3><p>' + k.b + '</p></section>'; }).join('') + '</div>' +
       (ws.length ? '<h2>On our list</h2><div class="picks">' + ws.map(function (id) { return pickChip(id, byId[id].glass ? 'g' : 'b'); }).join('') + '</div>' : '') +
       '<div class="stack" style="margin-top:22px"><a class="btn primary wide" href="#train-test-' + c.id + '-' + l.id + '">Take the lesson quiz</a>' +
@@ -456,7 +605,9 @@
     if (!l) return '<a class="back" href="#train">‹ Courses</a><p>That lesson does not exist.</p>';
     var key = cid + '/' + lid;
     if (!lq || lq.key !== key) {
-      var qs = l.quiz.map(function (q) { return { q: esc(q.q), o: shuffle(q.o), a: q.a, why: q.why, k: l.title }; }).concat(profileQuestions(l).map(function (q) { q.q = esc(q.q); q.k = l.title; return q; }));
+      if (cid === 'wall' && lid === 'layout') l.extra = [0, 1].map(function () { var q = MAKE.wall(); q.q = q.q; q.html = explainWine(q.w, q.tip); return q; });
+      var qs = l.quiz.map(function (q) { return { q: esc(q.q), o: shuffle(q.o), a: q.a, why: q.why, k: l.title }; }).concat(profileQuestions(l).map(function (q) { q.q = esc(q.q); q.k = l.title; return q; }))
+        .concat((l.extra || []).map(function (q) { q.k = l.title; return q; }));
       lq = { key: key, qs: shuffle(qs), i: 0, chosen: null, right: 0, missed: [] };
     }
     var back = '<a class="back" href="#train-lesson-' + cid + '-' + lid + '">‹ ' + esc(l.title) + '</a>';
@@ -511,6 +662,7 @@
   /* ---------- practice quizzes ---------- */
   var QUIZ = {
     guest: { t: 'The guest says…', d: 'Pick the right glass for the request' },
+    wall: { t: 'Where is it on the wall?', d: 'Find the bottle: bay and shelf' },
     pour: { t: 'Glass or bottle?', d: 'By the glass, on the Coravin, or bottle only' },
     glassprice: { t: 'Price of a glass', d: 'What does a glass cost?' },
     grape: { t: 'Name the grape', d: 'The main grape in each wine' },
@@ -533,7 +685,18 @@
     return '<b>' + esc(w.name) + '</b>, ' + esc(w.appellation) + ' ' + esc(w.vintage) + '. ' + esc(w.grape) + '. ' + esc(howServed(w)) +
       (w.glass ? ' at ' + gbp(w.glass) + ' (' + w.glassMl + 'ml)' : '') + ', ' + esc(bottleLabel(w).toLowerCase()) + ' ' + gbp(w.bottle) + '. <i>' + esc(extra || w.sell) + '</i>';
   }
+  var PLACED = D.wines.filter(function (w) { return placesOf(w.id).length; });
   var MAKE = {
+    wall: function () {
+      var w = pick(PLACED), p = placesOf(w.id)[0], a = whereShort(p);
+      if (Math.random() < 0.35) {
+        var others = PLACED.filter(function (x) { return whereShort(placesOf(x.id)[0]) !== a; }).map(function (x) { return x.short; });
+        return { k: 'Where is it on the wall?', q: 'Which wine is on <i>' + esc(whereText(p)) + '</i>?', sub: '', a: w.short, o: opts(w.short, others), w: w };
+      }
+      var pool = uniq(PLACED.map(function (x) { return whereShort(placesOf(x.id)[0]); })), same = pool.filter(function (x) { return x.indexOf('Bay ' + p.bay) === 0; });
+      var o = opts(a, same.length >= 4 ? same : pool);
+      return { k: 'Where is it on the wall?', q: 'Where on the wall is the <i>' + esc(w.short) + '</i>?', sub: w.name, a: a, o: o, w: w, tip: 'It sits on ' + whereText(p) + '.' };
+    },
     grape: function () {
       var w = pick(D.wines), pool = uniq(D.wines.map(function (x) { return x.g; })).filter(function (g) { return w.grape.indexOf(g) < 0 && (w.grapes || '').indexOf(g) < 0; });
       return { k: 'Name the grape', q: 'What is the main grape in the <i>' + esc(w.name) + '</i>?', sub: w.appellation, a: w.g, o: opts(w.g, pool), w: w };
@@ -618,6 +781,7 @@
   function wineCard(w) { return { key: 'w:' + w.id, kind: 'wine', w: w }; }
   function secCards(sec) { return D.wines.filter(function (w) { return w.section === sec; }).map(wineCard); }
   var DECKS = {
+    wall: { t: 'On the wall', d: 'See the bottle, say where it sits', cards: function () { return PLACED.map(function (w) { return { key: 'wl:' + w.id, kind: 'wall', w: w }; }); } },
     glass: { t: 'By the glass', d: 'The ' + BTG.length + ' wines we pour by the glass', cards: function () { return BTG.map(wineCard); } },
     guests: { t: 'The guest says…', d: 'What to offer for the common requests', cards: function () { return D.steer.map(function (s, i) { return { key: 'st:' + i, kind: 'steer', s: s }; }); } },
     sparkling: { t: 'Champagne & sparkling', cards: function () { return secCards('sparkling'); } },
@@ -639,7 +803,7 @@
     };
     return '<p class="eyebrow">Training · Practice</p><h1>Flashcards</h1><p class="lede">Read the front, say the answer to yourself, then turn it over. Cards you know come back less often.</p>' +
       '<div class="tgrid">' + (DECKS.misses.cards().length ? deckTile('misses') : '') +
-      ['glass', 'guests', 'sparkling', 'white', 'red', 'rosesweet', 'all', 'grapes', 'gloss'].map(deckTile).join('') + '</div>';
+      ['wall', 'glass', 'guests', 'sparkling', 'white', 'red', 'rosesweet', 'all', 'grapes', 'gloss'].map(deckTile).join('') + '</div>';
   }
   var fc = null;
   function cardsPage(deck) {
@@ -682,6 +846,7 @@
       return '<span class="eyebrow">' + esc(SEC[w.section]) + '</span><span class="front-t">' + esc(w.name) + '</span><span class="muted">' + esc(w.appellation) + ' · ' + esc(w.vintage) + '</span>' +
         '<span class="hint">Grape, style, how we serve it, the price and the selling line? Tap to check.</span>';
     }
+    if (c.kind === 'wall') return '<span class="eyebrow">On the wall</span><span class="fbottle">' + WL.big(c.w.id, 150) + '</span><span class="front-t">' + esc(WL.name(c.w.id)) + '</span><span class="hint">Where does it sit? Bay and shelf. Tap to check.</span>';
     if (c.kind === 'steer') return '<span class="eyebrow">The guest says</span><span class="front-t">' + esc(c.s.q) + '</span><span class="hint">What do you offer? Tap to check.</span>';
     if (c.kind === 'grape') return '<span class="eyebrow">Grape</span><span class="front-t">' + esc(c.g[0]) + '</span><span class="hint">What does it taste like, and which of our wines is it in?</span>';
     return '<span class="eyebrow">Glossary</span><span class="front-t">' + esc(c.g[0]) + '</span><span class="hint">What does it mean?</span>';
@@ -698,6 +863,12 @@
         '<span class="row"><b>Served</b>' + esc(howServed(w)) + ' · ' + esc(pr.join(' · ')) + '</span>' +
         '<span class="row sellrow"><b>Sell it</b><p>' + esc(w.sell) + '</p></span>' +
         (w.flag ? '<span class="row"><b>Good to know</b>' + esc(w.flag) + '</span>' : '');
+    }
+    if (c.kind === 'wall') {
+      var ps = placesOf(c.w.id);
+      return '<span class="eyebrow">' + esc(c.w.short) + '</span><span class="fmini">' + WL.mini(ps[0].bay, ps[0].key, ps[0].bay === '1' ? 70 : 150) + '</span>' +
+        ps.map(function (p) { return '<span class="row"><b>Bay ' + p.bay + '</b>' + esc(p.where) + '</span>'; }).join('') +
+        '<span class="row"><b>Wine</b>' + esc(c.w.name) + ' · ' + esc(c.w.vintage) + ' · ' + gbp(c.w.bottle) + '</span>';
     }
     if (c.kind === 'steer') {
       var s = c.s;

@@ -53,12 +53,13 @@ def snapshot(export_dir, prices_path):
     wines = []
     for f in sorted(os.listdir(os.path.join(export_dir, 'wines'))):
         w = load(os.path.join(export_dir, 'wines', f))
-        if w.get('status') != 'list':
+        if w.get('status') not in ('list', 'special'):
             continue
         p = prices[w['id']]
         m = w.get('menu') or {}
         wines.append(dict(
             id=w['id'], section=w['section'], style=w.get('style') or '', vintage=str(w.get('vintage') or ''),
+            special=w.get('status') == 'special',
             ml=w.get('ml') or 750, pour=w.get('btg') or '',
             producer=m.get('producer') or '', cuvee=m.get('cuvee') or '', appellation=m.get('appellation') or '',
             region=m.get('region') or '', menuNote=m.get('note') or '',
@@ -67,32 +68,133 @@ def snapshot(export_dir, prices_path):
     menu = load(os.path.join(export_dir, 'config', 'menu.json'))
     out = dict(source='Bar Finch Cellar Book', takenAt=datetime.date.today().isoformat(),
                shelvesAt=shelves.get('at'), regionOrder=menu.get('regionOrder', []),
-               shelves=dict(bays=shelves['bays'], names=shelves.get('names', {}), zones=shelves.get('zones', {})),
+               shelves=dict(bays=shelves['bays'], bay1=shelves.get('bay1', {}), names=shelves.get('names', {}),
+                            zones=shelves.get('zones', {}), looks=shelves.get('looks', {})),
                wines=wines)
     os.makedirs(os.path.dirname(SNAP), exist_ok=True)
     json.dump(out, open(SNAP, 'w'), ensure_ascii=False, indent=1)
-    print(f'snapshot: {len(wines)} wines on the list -> {SNAP}')
+    print(f'snapshot: {len(wines)} wines ({sum(1 for x in wines if x["special"])} specials) -> {SNAP}')
 
 
 # ---------------------------------------------------------------- build
-def shelf_spots(shelves):
-    """wine id -> 'Bay 2 · top shelf, lanes 3–4 · 8 bottles' (one string per place it sits)."""
-    spots = {}
-    for bay, shelfs in shelves['bays'].items():
-        for key in ['T', 'R1', 'R2', 'R3', 'R4', 'L', 'B']:
-            lane = 1
-            for lanes, ids in shelfs.get(key, []):
-                if lanes == 0:   # a middle row of 8, split between its wines
-                    n = len(ids)
-                    for i, wid in enumerate(ids):
-                        half = '' if n == 1 else (' (left half)' if i == 0 else ' (right half)')
-                        spots.setdefault(wid, []).append(f'Bay {bay} · {SHELF_NAME[key]}{half} · {8 // n} bottles')
-                else:
-                    for wid in ids:
-                        ln = f'lane {lane}' if lanes == 1 else f'lanes {lane}–{lane + lanes - 1}'
-                        spots.setdefault(wid, []).append(f'Bay {bay} · {SHELF_NAME[key]}, {ln} · {lanes * 4} bottles')
-                    lane += lanes
-    return spots
+def wall_data(sh, known, problems):
+    """The display wall for the app: only wines the app knows; anything else on the wall is reported, not drawn."""
+    stray = set()
+    bays = {}
+    for bay, shelfs in sh['bays'].items():
+        bays[bay] = {}
+        for key, slots in shelfs.items():
+            out = []
+            for lanes, ids in slots:
+                keep = []
+                for wid in ids:
+                    if wid and wid not in known:
+                        stray.add(wid); wid = ''
+                    keep.append(wid)
+                if lanes:   # a shelf slot holds one wine block, or is empty
+                    keep = [x for x in keep if x]
+                out.append([lanes, keep])
+            bays[bay][key] = out
+    b1 = sh.get('bay1') or {}
+    shelves = []
+    for s1 in b1.get('shelves', []):
+        h = []
+        for half in s1.get('h', [[], []]):
+            h.append([[x[0], x[1]] for x in half if x[0] in known] )
+            stray.update(x[0] for x in half if x[0] not in known)
+        shelves.append(dict(cap=s1.get('cap', [6, 6]), box=bool(s1.get('box')), note=s1.get('note', ''), h=h))
+    placed = {}
+    for bay in bays.values():
+        for slots in bay.values():
+            for lanes, ids in slots:
+                for wid in ids:
+                    if wid:
+                        placed[wid] = placed.get(wid, 0) + 1
+    for s1 in shelves:
+        for half in s1['h']:
+            for x in half:
+                placed[x[0]] = placed.get(x[0], 0) + 1
+    return dict(bays=bays, bay1=dict(shelves=shelves, tallNote=b1.get('tallNote', '')), zones=sh.get('zones', {}),
+                names={k: v for k, v in sh.get('names', {}).items() if k in known},
+                looks={k: v for k, v in sh.get('looks', {}).items() if k in known}), placed, sorted(stray)
+
+
+
+ROW_LABEL = [('T', 'Top shelf'), ('R1', 'Row 1'), ('R2', 'Row 2'), ('R3', 'Row 3'), ('R4', 'Row 4'), ('L', 'Lower shelf'), ('B', 'Bottom shelf')]
+SEC_WORD = {'white': 'white', 'red': 'red', 'rose': 'rosé', 'sparkling': 'sparkling', 'sweet': 'sweet'}
+
+
+def wall_course(wall, W, P):
+    """The 'display wall' course, written from the layout itself, so it is always the wall as it stands."""
+    import random
+    rnd = random.Random(7)
+    name = lambda wid: W[wid]['short']
+    # each bay: its shelves top to bottom, with the wines on each, left to right
+    bays = {}
+    for b in ('2', '3', '4'):
+        rows = []
+        for key, label in ROW_LABEL:
+            ids = []
+            for lanes, slot in wall['bays'].get(b, {}).get(key, []):
+                ids += [x for x in slot if x]
+            rows.append((label, ids))
+        bays[b] = rows
+    b1 = []
+    for i, sh in enumerate(wall['bay1']['shelves']):
+        ids = []
+        for half in sh['h']:
+            for x in half:
+                if x[0] not in ids:
+                    ids.append(x[0])
+        label = f'Shelf {i + 1}' + (' (top)' if i == 0 else ' (bottom)' if i == len(wall['bay1']['shelves']) - 1 else '')
+        b1.append((label + (', boxed bottles' if sh['box'] else ''), ids))
+    bays['1'] = b1
+
+    def bay_word(b):
+        secs = [P[x]['section'] for _, ids in bays[b] for x in ids]
+        if not secs:
+            return ''
+        top = max(set(secs), key=secs.count)
+        if secs.count(top) / len(secs) >= .8:
+            return SEC_WORD[top]
+        return ' and '.join(sorted({SEC_WORD[x] for x in secs}, key=lambda w: ['sparkling', 'white', 'rosé', 'red', 'sweet'].index(w)))
+
+    zones = wall.get('zones', {})
+    where_lines = ['Bay 1: sparkling and sweet wines, standing.']
+    for b in ('2', '3', '4'):
+        z = zones.get(b, [])
+        zt = ' on the left, '.join(x[2] for x in z) + (' on the right' if len(z) > 1 else '')
+        where_lines.append(f'Bay {b}: {bay_word(b)}' + (f' ({zt})' if zt else '') + '.')
+    layout = dict(id='layout', title='Four bays, and how they are arranged', wines=[], cards=[
+        ('The wall', 'The display wall has four bays. <b>Bay 1</b>, on the left, is a narrow cabinet of seven shelves for sparkling and sweet wines, standing up. <b>Bays 2, 3 and 4</b> each have a top shelf, four rows of bottles lying down at eye level, then a lower and a bottom shelf. Every bay has two glass doors.'),
+        ('What is where', ' '.join(where_lines)),
+        ('How it is arranged', 'The most expensive wines go on the <b>rows</b>, at eye level, where guests see them best. On the shelves, wines are grouped by region and the price falls from top to bottom. Rosé sits on a bottom shelf. Each wine has one place only.'),
+        ('Bottles that only fit one way', 'The AWM bottles (the Grüner and the Karambolage Rosé), the Condrieu and the Riesling only fit on the rows, which is why the Karambolage is the one rosé on a row. In bay 1, the second shelf is short: only the Billecart-Salmon Rosé stands there. The Devaux bottles are too tall to stand in bay 1.'),
+        ('Finding a bottle fast', 'Open <b>Shelves</b> in Info: search a name, a producer or a region and the wall lights up where it is. Tap any bottle to see what it is and what it costs. Every wine page shows its place on the wall too.'),
+    ], quiz=[
+        ('Where on the wall do the most expensive wines go?', ['On the rows, at eye level', 'On the top shelf', 'On the bottom shelf', 'In bay 1'], 0, 'The rows at eye level are the most visible spot, so the dearest bottles go there.'),
+        ('Where does rosé sit?', ['On a bottom shelf', 'On the rows', 'On the top shelf', 'In bay 1'], 0, 'Rosé goes on a bottom shelf. The exception is the AWM Karambolage: its bottle only fits on a row.'),
+        ('Which bay holds the sparkling and sweet wines?', ['Bay 1', 'Bay 2', 'Bay 3', 'Bay 4'], 0, 'Bay 1, the narrow cabinet on the left.'),
+        ('On the shelves, how does the price run?', ['It falls from top to bottom', 'It rises from top to bottom', 'The cheapest are in the middle', 'There is no order'], 0, 'Dearer at the top, cheaper towards the bottom, grouped by region.'),
+    ])
+    lessons = [layout]
+    for b in ('1', '2', '3', '4'):
+        rows = [(lab, ids) for lab, ids in bays[b] if ids]
+        cards = [(lab, ', '.join('{w:%s}' % x for x in ids) + '.') for lab, ids in rows]
+        wines = [x for _, ids in rows for x in ids]
+        labels = [lab.split(',')[0] for lab, _ in bays[b]]
+        quiz = []
+        pickable = [(lab.split(',')[0], x) for lab, ids in rows for x in ids]
+        rnd.shuffle(pickable)
+        for lab, x in pickable[:5]:
+            others = [l for l in labels if l != lab]
+            rnd.shuffle(others)
+            opts = [lab] + others[:3]
+            quiz.append((f'In bay {b}, where is the {name(x)}?', opts, 0, f'The {name(x)} is on bay {b}, {lab.lower()}.'))
+        word = bay_word(b)
+        lessons.append(dict(id='bay' + b, title=f'Bay {b}' + (f': {word}' if word else ''), wines=wines,
+                            cards=cards or [('Empty', 'Nothing is placed on this bay at the moment.')], quiz=quiz))
+    return dict(id='wall', title='The display wall', blurb='Where every bottle sits, bay by bay, and why it is there. Start here.', lessons=lessons)
 
 
 def build():
@@ -134,9 +236,9 @@ def build():
             if kind == 'age':
                 need(w['vintage'].isdigit(), f'{where}: {wid} has no vintage year')
                 return str(year - int(w['vintage']))
-        return re.sub(r'\{(g|b|vint|age):(w\d{3})\}', rep, t)
+        return re.sub(r'\{(g|b|vint|age):(w[0-9a-z]+)\}', rep, t)
 
-    spots = shelf_spots(snap['shelves'])
+    wall, placed, stray = wall_data(snap['shelves'], set(P), problems)
     wines = []
     for wid, w in P.items():
         n = W[wid]
@@ -149,7 +251,6 @@ def build():
             need(w['pour'] == 'COR', f'{wid} text mentions the Coravin but it is poured "{w["pour"] or "bottle only"}"')
         if 'by the glass' in txt:
             need(btg(wid), f'{wid} text says "by the glass" but it is bottle only')
-        loc = spots.get(wid) or (['Bay 1 · sparkling and sweet, arranged by Simon'] if w['section'] in ('sparkling', 'sweet') else [])
         wines.append(dict(
             id=wid, section=w['section'], region=w['region'] or 'Other', name=name, short=n['short'],
             appellation=w['appellation'] or w['style'], vintage=w['vintage'], size=size, ml=w['ml'],
@@ -157,7 +258,8 @@ def build():
             glassMl=75 if w['section'] == 'sweet' else 125,
             glass=w['glass'] if btg(wid) else None, g175=w['g175'] if btg(wid) else None,
             carafe=w['carafe'] if w['pour'] == 'Y' else None, bottle=w['bottle'],
-            menuNote=w['menuNote'], grape=n['grape'], g=n['g'], note=note, sell=sell, flag=flag, shelf=loc,
+            menuNote=w['menuNote'], grape=n['grape'], g=n['g'], note=note, sell=sell, flag=flag, special=w.get('special', False),
+            producer=w['producer'], cuvee=w['cuvee'], cbStyle=w['style'],
             menuName=(w['producer'] + (' ' + w['cuvee'] if w['cuvee'] else '')).strip()))
         b = BIBLE.get(wid, {})
         for k in ('story', 'site', 'making', 'taste', 'serve', 'fact'):   # hand-written, from the research
@@ -179,8 +281,8 @@ def build():
     wines.sort(key=lambda x: (SECTION_ORDER.index(x['section']), ro.get(x['region'], 99), x['bottle'] * 750 / x['ml']))
 
     # ---- facts the written guidance relies on
-    still = [x for x in wines if x['glass'] and x['section'] in ('white', 'red', 'rose')]
-    spk = [x for x in wines if x['glass'] and x['section'] == 'sparkling']
+    still = [x for x in wines if x['glass'] and x['section'] in ('white', 'red', 'rose') and not x['special']]
+    spk = [x for x in wines if x['glass'] and x['section'] == 'sparkling' and not x['special']]
     need(P['w055']['glass'] == min(x['glass'] for x in spk), 'Franciacorta is no longer the cheapest glass of fizz')
     need(P['w061']['glass'] > P['w076']['glass'], 'Pol Roger is no longer a step up from the house Devaux by the glass')
     need(P['w051']['glass'] == min(x['glass'] for x in still), 'Ollières is no longer the entry glass')
@@ -210,9 +312,9 @@ def build():
                 return '?'
             nm = W[wid]['short']
             return nm if plain else f'<a class="wl" href="#info-wine-{wid}">{html.escape(nm)}</a>'
-        return re.sub(r'\{w:(w\d{3})\}', rep, t)
+        return re.sub(r'\{w:(w[0-9a-z]+)\}', rep, t)
     courses = []
-    for c in COURSES:
+    for c in [wall_course(wall, W, P)] + list(COURSES):
         lessons = []
         for l in c['lessons']:
             where = f"course {c['id']}/{l['id']}"
@@ -235,9 +337,9 @@ def build():
         sys.exit('NOT BUILT, fix these first:\n- ' + '\n- '.join(problems))
 
     data = dict(
-        builtAt=datetime.date.today().isoformat(), takenAt=snap['takenAt'],
+        builtAt=datetime.date.today().isoformat(), takenAt=snap['takenAt'], wallAt=(snap.get('shelvesAt') or '')[:10],
         sections=[dict(key=k, label=SECTION_LABEL[k]) for k in SECTION_ORDER],
-        wines=wines, steer=steer, rules=rules, service=SERVICE, sancerre=sanc,
+        wines=wines, wall=wall, steer=steer, rules=rules, service=SERVICE, sancerre=sanc,
         grapes=dict(white=GRAPES_W, red=GRAPES_R), gloss=GLOSS, courses=courses,
         profiles=[dict(key=k, group=g, blurb=b) for k, g, b in PROFILES])
     js = '/* Generated by tools/build_data.py from the Bar Finch Cellar Book. Do not edit by hand. */\n'
@@ -246,12 +348,17 @@ def build():
     # new cache version for the service worker, so installed phones pick up the change
     import hashlib
     h = hashlib.sha1()
-    for f in ('index.html', 'css/app.css', 'js/app.js', 'js/data.js', 'manifest.webmanifest'):
+    for f in ('index.html', 'css/app.css', 'js/app.js', 'js/wall.js', 'js/data.js', 'manifest.webmanifest'):
         h.update(open(os.path.join(ROOT, f), 'rb').read())
     swp = os.path.join(ROOT, 'sw.js')
     sw = re.sub(r"var VERSION = '[^']*';", f"var VERSION = 'finch-{data['builtAt']}-{h.hexdigest()[:8]}';", open(swp).read())
     open(swp, 'w').write(sw)
     n_btg = sum(1 for x in wines if x['glass'])
+    off = [x['short'] for x in wines if x['id'] not in placed]
+    twice = [x['short'] for x in wines if placed.get(x['id'], 0) > 1]
+    print(f'wall: {len(placed)} wines placed; not on the wall: {", ".join(off) or "none"}')
+    if twice: print('in more than one place on the wall: ' + ', '.join(twice))
+    if stray: print('on the wall but not on the list (not drawn): ' + ', '.join(stray))
     print(f'built js/data.js: {len(wines)} wines, {n_btg} by the glass, {len(cor)} on the Coravin, '
           f'{len(steer)} steering rows')
 

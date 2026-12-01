@@ -40,9 +40,11 @@ STEER = [
      "The Rioja is {age:w038} years old: soft, mellow and traditional."),
     ("“Italian red”, “Chianti” or “Barolo”", ["w034", "w042"], ["w030", "w043", "w045", "w039"],
      "House red, Rosso, Brunello: Sangiovese. Barolo, Barbaresco: Nebbiolo."),
-    ("“Something sweet” or “a dessert wine”", ["w071", "w075"], ["w073", "w072"],
-     "Sauternes is the classic. Pierre Bise is fresher; Climens is the grand one."),
-    ("“Port”, or “with cheese” or “chocolate”", ["w070", "w069", "w074"], ["w068"],
+    ("“Something sweet” or “a dessert wine”", ["w071", "w073", "wmwwd62rn0f8", "w075"], ["w072"],
+     "Sauternes is the classic. Pierre Bise is fresher; the Marenco is Moscato from dried grapes; Climens is the grand one."),
+    ("“What goes with the dessert?”", ["w068", "w073", "wmwwd62rn0f8", "w075", "w071"], [],
+     "Simon's matches: chocolate cremoso, Mas Amiel; lemon meringue pie, Pierre Bise; honey and brandy semifreddo, Marenco; tiramisu, Vin Santo; beignets, the Sauternes."),
+    ("“Port”, or “with cheese” or “chocolate”", ["w070", "w069", "w074", "w068"], [],
      "LBV with cheese, Mas Amiel with chocolate. White Port, chilled, also works as an aperitif."),
 ]
 

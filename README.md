@@ -9,16 +9,17 @@ The wine data comes from the Bar Finch Cellar Book: prices, vintages, what is po
 The app has two halves, switched at the top of the screen.
 
 **Info** is the wine bible, for looking things up.
-- **Wines:** all 75 wines in menu order. Search covers everything: name, grape, region, tasting notes and food pairings (search "lamb" or "oysters"). Filters: by the glass, Coravin, colour, under £100, and style.
-- **Each wine page:** prices, the "Sell it" line, anything to watch for, style at a glance (body, sweetness, acidity, tannin, oak, alcohol), what it tastes like, food, how it's served, a story to tell, and, folded away, the producer, vineyard, how it's made, the vintage, its place on the display wall and the sources.
-- **By the glass:** the 28 glass pours with 125ml, 175ml, carafe and bottle prices.
-- **Guests:** "When a guest says…" for 20 common requests, and the Sancerre page.
+- **Wines:** all 84 wines in menu order, including the off-menu specials. Search covers everything: name, grape, region, tasting notes and food pairings (search "lamb" or "oysters"). Filters: by the glass, Coravin, colour, under £100, off the menu, and style. Each row says where the bottle sits on the wall.
+- **Shelves:** the display wall drawn as it stands, from the Cellar Book's cellar map: all four bays, every bottle drawn by shape and label. Search a wine and the wall lights up where it is; tap a bottle to see what it is, what it costs and where it sits. Below the drawing, each bay is listed top to bottom.
+- **Each wine page:** a drawing of the bottle and its place on the wall (tap through to see it on the wall), then prices, the "Sell it" line, anything to watch for, style at a glance, what it tastes like, food, how it's served, a story to tell, and, folded away, the producer, vineyard, how it's made, the vintage and the sources.
+- **By the glass:** the glass pours with 125ml, 175ml, carafe and bottle prices.
+- **Guests:** "When a guest says…" for the common requests, the dessert matches, and the Sancerre page.
 - **Reference:** how the list works, wine service at Finch, styles at a glance, grapes, glossary.
 
 **Training** is for learning.
-- **Courses:** 31 short lessons in four courses: Tasting basics, Styles on our list, Grapes on our list, and Regions on our list. Everything is built around the wines we pour. Each lesson ends with a quiz; 80% ticks it off.
-- **Quizzes:** nine types, built from the list as it is today. Wrong answers go into a review deck.
-- **Flashcards:** decks for the glass list, each colour, the whole list, guest requests, grapes and the glossary.
+- **Courses:** 36 short lessons in five courses. The first, The display wall, is written from the layout each time the app is built: how the wall is arranged, then each bay top to bottom. Then Tasting basics, Styles on our list, Grapes on our list, and Regions on our list. Each lesson ends with a quiz; 80% ticks it off.
+- **Quizzes:** ten types, built from the list as it is today, including "Where is it on the wall?". Wrong answers go into a review deck.
+- **Flashcards:** "On the wall" (see the bottle, say where it sits), the glass list, each colour, the whole list, guest requests, grapes and the glossary.
 - Progress is kept on each phone.
 
 ## Putting it on GitHub (one time, about 5 minutes)

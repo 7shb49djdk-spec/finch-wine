@@ -1,7 +1,7 @@
 {
  "source": "Bar Finch Cellar Book",
- "takenAt": "2026-11-06",
- "shelvesAt": "2026-11-06T15:18:23.455Z",
+ "takenAt": "2026-12-01",
+ "shelvesAt": "2026-11-30T11:40:00Z",
  "regionOrder": [
   "Champagne",
   "Burgundy",
@@ -101,7 +101,8 @@
      [
       0,
       [
-       "w006"
+       "w006",
+       ""
       ]
      ]
     ],
@@ -350,6 +351,200 @@
     ]
    }
   },
+  "bay1": {
+   "shelves": [
+    {
+     "cap": [
+      5,
+      9
+     ],
+     "capSet": [
+      false,
+      false
+     ],
+     "h": [
+      [
+       [
+        "w060",
+        5
+       ]
+      ],
+      [
+       [
+        "w056",
+        9
+       ]
+      ]
+     ],
+     "note": "Tall"
+    },
+    {
+     "cap": [
+      3,
+      5
+     ],
+     "capSet": [
+      false,
+      false
+     ],
+     "h": [
+      [
+       [
+        "w063",
+        3
+       ]
+      ],
+      [
+       [
+        "w063",
+        2
+       ],
+       [
+        "w075",
+        3
+       ]
+      ]
+     ],
+     "note": "Short: only Billecart-Salmon Rosé stands here",
+     "only": [
+      "w063"
+     ]
+    },
+    {
+     "box": true,
+     "cap": [
+      6,
+      6
+     ],
+     "capSet": [
+      false,
+      false
+     ],
+     "h": [
+      [],
+      []
+     ],
+     "note": "Small: bottles in their boxes"
+    },
+    {
+     "box": true,
+     "cap": [
+      6,
+      6
+     ],
+     "capSet": [
+      false,
+      false
+     ],
+     "h": [
+      [],
+      []
+     ],
+     "note": "Small: bottles in their boxes"
+    },
+    {
+     "box": true,
+     "cap": [
+      6,
+      6
+     ],
+     "capSet": [
+      false,
+      false
+     ],
+     "h": [
+      [],
+      []
+     ],
+     "note": "Small: bottles in their boxes"
+    },
+    {
+     "cap": [
+      7,
+      4
+     ],
+     "capSet": [
+      false,
+      false
+     ],
+     "h": [
+      [
+       [
+        "w057",
+        4
+       ],
+       [
+        "w059",
+        3
+       ]
+      ],
+      [
+       [
+        "w059",
+        4
+       ]
+      ]
+     ],
+     "note": ""
+    },
+    {
+     "cap": [
+      21,
+      9
+     ],
+     "capSet": [
+      false,
+      false
+     ],
+     "h": [
+      [
+       [
+        "w072",
+        20
+       ],
+       [
+        "w074",
+        1
+       ]
+      ],
+      [
+       [
+        "w068",
+        3
+       ],
+       [
+        "w071",
+        2
+       ],
+       [
+        "w073",
+        2
+       ],
+       [
+        "w070",
+        1
+       ],
+       [
+        "w069",
+        1
+       ]
+      ]
+     ],
+     "note": "Sweet wines and the Bolle",
+     "only": [
+      "sweet",
+      "wmx0cd2po2b4"
+     ]
+    }
+   ],
+   "tall": [
+    "w076",
+    "w077",
+    "w078",
+    "w079"
+   ],
+   "tallNote": "Devaux is too tall to stand in bay 1: keep it boxed on the small shelves, or on a row in bays 2–4"
+  },
   "names": {
    "w001": "Muscadet",
    "w002": "Toblino Sauvignon Blanc",
@@ -443,6 +638,2697 @@
      "Burgundy, Beaujolais, Rhône & further afield"
     ]
    ]
+  },
+  "looks": {
+   "w001": {
+    "cap": "#E3B126",
+    "font": "script",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.6
+      },
+      {
+       "c": "#7A7468",
+       "e": "chateau",
+       "z": 2.2
+      },
+      {
+       "f": "serif",
+       "t": "Château du Coing",
+       "z": 0.45
+      },
+      {
+       "f": "sans",
+       "t": "MUSCADET SÈVRE ET MAINE SUR LIE",
+       "z": 0.3
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#F1ECE2",
+    "seen": true,
+    "shape": "flute",
+    "sub": "Muscadet",
+    "text": "Confluentia"
+   },
+   "w002": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#1F241B",
+    "lab": {
+     "flow": "bottom",
+     "items": [
+      {
+       "c": "#8E8C86",
+       "e": "figure",
+       "z": 3.4
+      },
+      {
+       "gap": 0.6
+      },
+      {
+       "f": "sans",
+       "t": "SAUVIGNON",
+       "wt": 700,
+       "z": 0.75
+      },
+      {
+       "f": "sans",
+       "t": "TRENTINO DOC",
+       "z": 0.38
+      },
+      {
+       "gap": 0.6
+      },
+      {
+       "f": "serif",
+       "t": "CANTINA",
+       "z": 0.32
+      },
+      {
+       "f": "serif",
+       "ls": 0.06,
+       "t": "$main",
+       "z": 1.25
+      },
+      {
+       "gap": 0.3
+      }
+     ],
+     "shape": "vtop",
+     "y0": 0.07,
+     "y1": 0.52
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Sauvignon",
+    "text": "TOBLINO"
+   },
+   "w003": {
+    "cap": "#E9E4D8",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "t": "BODEGAS",
+       "z": 0.35
+      },
+      {
+       "f": "serif",
+       "ls": 0.03,
+       "t": "$main",
+       "z": 1.2
+      },
+      {
+       "c": "#5A5146",
+       "e": "swirl",
+       "z": 0.7
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.4
+      },
+      {
+       "f": "serif",
+       "t": "Rías Baixas",
+       "z": 0.55
+      },
+      {
+       "c": "#4A4A4A",
+       "e": "dots3",
+       "z": 0.45
+      },
+      {
+       "lines": 5,
+       "z": 2.2
+      },
+      {
+       "e": "sig",
+       "z": 0.7
+      }
+     ],
+     "y0": 0.1,
+     "y1": 0.53
+    },
+    "label": "#EFE7D4",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "O Rosal",
+    "text": "TERRAS GAUDA"
+   },
+   "w004": {
+    "cap": "#2B2B2B",
+    "font": "script",
+    "glass": "#4A5A2A",
+    "lab": {
+     "ink": "#4A3426",
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.1,
+       "t": "VIN D'ALSACE",
+       "z": 0.5
+      },
+      {
+       "c": "#4A3426",
+       "e": "grapes",
+       "z": 1.6
+      },
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.45
+      },
+      {
+       "f": "script",
+       "t": "$sub",
+       "z": 1.3
+      },
+      {
+       "gap": 0.6
+      },
+      {
+       "lines": 3,
+       "z": 1.1
+      }
+     ]
+    },
+    "label": "#D9BE86",
+    "seen": true,
+    "shape": "flute",
+    "sub": "Riesling",
+    "text": "Rolly Gassmann"
+   },
+   "w005": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "al": "r",
+       "c": "#2A241E",
+       "e": "crest",
+       "z": 2.4
+      },
+      {
+       "al": "l",
+       "f": "serif",
+       "t": "$main",
+       "wt": 700,
+       "z": 1.25
+      },
+      {
+       "al": "l",
+       "f": "script",
+       "t": "$sub",
+       "z": 0.6
+      },
+      {
+       "al": "l",
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.45
+      },
+      {
+       "al": "l",
+       "lines": 3,
+       "z": 1
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Horsmonden Dry",
+    "text": "Davenport"
+   },
+   "w006": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#2A2F22",
+    "lab": {
+     "flow": "top",
+     "items": [
+      {
+       "gap": 0.4
+      },
+      {
+       "al": "l",
+       "rule": 1,
+       "w": 0.84
+      },
+      {
+       "al": "l",
+       "f": "serif",
+       "t": "Dolce und",
+       "z": 0.95
+      },
+      {
+       "al": "l",
+       "f": "serif",
+       "t": "die Japaner.",
+       "z": 0.95
+      },
+      {
+       "gap": 4.2
+      },
+      {
+       "al": "l",
+       "f": "serif",
+       "t": "$main",
+       "z": 1.1
+      }
+     ],
+     "y0": 0.08,
+     "y1": 0.46
+    },
+    "label": "#F2E21C",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Dolce und die Japaner",
+    "text": "awm"
+   },
+   "w007": {
+    "cap": "#2B2B2B",
+    "font": "caps",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "c": "#555555",
+       "e": "bird",
+       "z": 0.7
+      },
+      {
+       "f": "sans",
+       "t": "DOMAINE COURTAULT MICHELET",
+       "z": 0.32
+      },
+      {
+       "c": "#7A7A7A",
+       "f": "sans",
+       "ls": 0.32,
+       "t": "$main",
+       "z": 1.05
+      },
+      {
+       "lines": 2,
+       "z": 0.55
+      }
+     ],
+     "y0": 0.07,
+     "y1": 0.31
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Courtault Michelet",
+    "text": "CHABLIS"
+   },
+   "w008": {
+    "cap": "#E5C437",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "c": "#9A9890",
+       "e": "tree",
+       "z": 3
+      },
+      {
+       "f": "serif",
+       "ls": 0.04,
+       "t": "$main",
+       "z": 1
+      },
+      {
+       "lines": 2,
+       "z": 0.6
+      },
+      {
+       "f": "serif",
+       "ls": 0.15,
+       "t": "ETNA BIANCO",
+       "z": 0.5
+      },
+      {
+       "c": "#6B6B6B",
+       "e": "crest",
+       "z": 0.9
+      },
+      {
+       "lines": 2,
+       "z": 0.45
+      }
+     ]
+    },
+    "label": "#EFEADF",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Etna Bianco",
+    "text": "GUARDOILVENTO"
+   },
+   "w009": {
+    "cap": "#ECE8DF",
+    "font": "script",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 3.4
+      },
+      {
+       "f": "script",
+       "t": "Famille Fournier Longchamps",
+       "z": 0.38
+      },
+      {
+       "f": "script",
+       "t": "$sub",
+       "z": 0.85
+      },
+      {
+       "f": "sans",
+       "t": "APPELLATION SAVENNIÈRES CONTRÔLÉE",
+       "z": 0.28
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "wt": 700,
+       "z": 0.9
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "La Croix Picot",
+    "text": "FL"
+   },
+   "w010": {
+    "cap": "#ECE8DF",
+    "capBand": "#5B4A3A",
+    "font": "serif",
+    "glass": "#E2DDC3",
+    "lab": {
+     "frame": "#3A3A3A",
+     "items": [
+      {
+       "c": "#2A241E",
+       "e": "shield3",
+       "z": 2.2
+      },
+      {
+       "gap": 0.8
+      },
+      {
+       "f": "serif",
+       "t": "CHÂTEAU",
+       "z": 0.4
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "wt": 700,
+       "z": 0.95
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.42
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Pessac-Léognan",
+    "text": "LAMOTHE-BOUSCAUT"
+   },
+   "w011": {
+    "cap": "#2B2B2B",
+    "font": "script",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "c": "#EDE6D6",
+       "e": "house",
+       "z": 2.4
+      },
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.15
+      },
+      {
+       "f": "script",
+       "t": "Soave Classico",
+       "z": 0.5
+      },
+      {
+       "gap": 0.5
+      },
+      {
+       "f": "script",
+       "t": "Viticoltura Eroica",
+       "z": 0.5
+      },
+      {
+       "c": "#E08A2E",
+       "f": "script",
+       "t": "$sub",
+       "z": 1.1
+      }
+     ]
+    },
+    "label": "#1C1A18",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Le Battistelle",
+    "text": "Roccolo del Durlo"
+   },
+   "w012": {
+    "cap": "#7C8790",
+    "font": "caps",
+    "glass": "#343B24",
+    "lab": {
+     "frame": "#555555",
+     "frame2": "#888888",
+     "items": [
+      {
+       "f": "sans",
+       "t": "TENUTA di MONTEFOSCOLI",
+       "z": 0.42
+      },
+      {
+       "f": "sans",
+       "t": "$vin",
+       "z": 0.32
+      },
+      {
+       "f": "script",
+       "t": "$sub",
+       "z": 1.15
+      },
+      {
+       "f": "sans",
+       "t": "TERRE TOSCANE",
+       "z": 0.28
+      },
+      {
+       "f": "serif",
+       "t": "VERMENTINO",
+       "z": 0.38
+      },
+      {
+       "f": "sans",
+       "t": "ITALIA",
+       "z": 0.28
+      }
+     ],
+     "shape": "oct"
+    },
+    "label": "#F1EBDC",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Fontamaggiore",
+    "text": "MONTEFOSCOLI"
+   },
+   "w013": {
+    "cap": "#8C8F94",
+    "font": "script",
+    "glass": "#1F241B",
+    "lab": {
+     "flow": "bottom",
+     "items": [
+      {
+       "v": [
+        {
+         "f": "script",
+         "t": "$main",
+         "z": 2.1
+        },
+        {
+         "f": "sans",
+         "ls": 0.12,
+         "t": "POUILLY FUMÉ",
+         "z": 0.5
+        }
+       ],
+       "z": 6.5
+      },
+      {
+       "gap": 0.5
+      },
+      {
+       "f": "serif",
+       "t": "JONATHAN DIDIER PABIOT",
+       "z": 0.42
+      },
+      {
+       "gap": 0.2
+      }
+     ],
+     "w": 0.94,
+     "y0": 0.06,
+     "y1": 0.56
+    },
+    "label": "#1E1C1A",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Pouilly Fumé",
+    "text": "léon"
+   },
+   "w014": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "flow": "bottom",
+     "items": [
+      {
+       "band": "#F4F1EA",
+       "items": [
+        {
+         "c": "#555555",
+         "e": "medal",
+         "z": 0.45
+        },
+        {
+         "f": "serif",
+         "ls": 0.1,
+         "t": "SCARBOLO",
+         "z": 0.38
+        }
+       ],
+       "z": 1.4
+      },
+      {
+       "band": "#8DB25A",
+       "pat": "leaves",
+       "z": 2.2
+      },
+      {
+       "gap": 0.4
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "z": 1.45
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.7
+      },
+      {
+       "f": "serif",
+       "t": "Chardonnay, Friulano e Sauvignon",
+       "z": 0.32
+      },
+      {
+       "gap": 0.3
+      }
+     ]
+    },
+    "label": "#E8C93A",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Scarbolo",
+    "text": "areore"
+   },
+   "w015": {
+    "cap": "#E9E2D2",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "t": "DOMAINE",
+       "z": 0.32
+      },
+      {
+       "f": "serif",
+       "ls": 0.1,
+       "t": "GERMAIN",
+       "z": 0.55
+      },
+      {
+       "gap": 0.8
+      },
+      {
+       "f": "serif",
+       "ls": 0.05,
+       "t": "$main",
+       "z": 0.95
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#EFE7D4",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Germain",
+    "text": "SAINT-ROMAIN"
+   },
+   "w016": {
+    "cap": "none",
+    "font": "script",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.12,
+       "t": "GARNIER & FILS",
+       "z": 0.48
+      },
+      {
+       "c": "#7A6A4A",
+       "e": "sig",
+       "z": 0.9
+      },
+      {
+       "f": "script",
+       "t": "$vin",
+       "z": 0.7
+      },
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.25
+      },
+      {
+       "f": "serif",
+       "t": "$sub",
+       "z": 0.38
+      }
+     ]
+    },
+    "label": "#EFE7D4",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Beauroy",
+    "text": "Chablis 1er Cru"
+   },
+   "w017": {
+    "cap": "#B9BCC0",
+    "emboss": true,
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "lines": 1,
+       "z": 0.3
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "z": 0.9
+      },
+      {
+       "c": "#A8322E",
+       "f": "script",
+       "t": "$sub",
+       "z": 0.75
+      },
+      {
+       "e": "sig",
+       "z": 0.7
+      }
+     ]
+    },
+    "label": "#EFE6D2",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Châteauneuf-du-Pape",
+    "text": "CLOS SAINT MICHEL"
+   },
+   "w018": {
+    "cap": "#2B2B2B",
+    "font": "script",
+    "glass": "#3F4826",
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "",
+    "text": "Vinya del Coll",
+    "wrap": "#F3F1EC"
+   },
+   "w019": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "c": "#555555",
+       "e": "tower",
+       "z": 1
+      },
+      {
+       "f": "serif",
+       "ls": 0.18,
+       "t": "$main",
+       "z": 0.9
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.42
+      },
+      {
+       "f": "script",
+       "t": "$sub",
+       "z": 0.85
+      },
+      {
+       "f": "script",
+       "t": "Yves Cuilleron à Chavanay",
+       "z": 0.38
+      },
+      {
+       "band": "#3A3D7A",
+       "c": "#F4F1EA",
+       "pat": "key",
+       "z": 0.95
+      }
+     ],
+     "sides": "#3A3D7A"
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "La Petite Côte",
+    "text": "CONDRIEU"
+   },
+   "w020": {
+    "cap": "#2B2B2B",
+    "font": "caps",
+    "glass": "#3F4826",
+    "lab": {
+     "flow": "center",
+     "items": [
+      {
+       "al": "l",
+       "f": "sans",
+       "ls": 0.3,
+       "t": "$main",
+       "z": 0.72
+      },
+      {
+       "al": "l",
+       "c": "#8A8A8A",
+       "lines": 1,
+       "w": 0.6,
+       "z": 0.4
+      },
+      {
+       "al": "l",
+       "f": "sans",
+       "ls": 0.14,
+       "t": "CLAUDE RIFFAULT",
+       "z": 0.45
+      },
+      {
+       "al": "l",
+       "lines": 2,
+       "w": 0.8,
+       "z": 0.45
+      }
+     ],
+     "y0": 0.06,
+     "y1": 0.33
+    },
+    "label": "#F4F1EA",
+    "neck": "#F1ECE2",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Claude Riffault",
+    "text": "SANCERRE"
+   },
+   "w021": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "c": "#C0662E",
+       "c2": "#4F7A3A",
+       "e": "plant",
+       "z": 4
+      },
+      {
+       "f": "sans",
+       "t": "WHITE HILL · CHARDONNAY",
+       "z": 0.32
+      },
+      {
+       "f": "serif",
+       "ls": 0.04,
+       "t": "$main",
+       "z": 1.05
+      }
+     ]
+    },
+    "label": "#EFE2B8",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "White Hill",
+    "text": "LIQUID FARM"
+   },
+   "w022": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "t": "$main",
+       "z": 0.72
+      },
+      {
+       "f": "serif",
+       "t": "$sub",
+       "z": 0.6
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      },
+      {
+       "e": "sig",
+       "z": 1
+      },
+      {
+       "f": "serif",
+       "ls": 0.08,
+       "t": "THOMAS MOREY",
+       "z": 0.52
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Les Chenevottes",
+    "text": "CHASSAGNE-MONTRACHET"
+   },
+   "w023": {
+    "cap": "#B4914A",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.05,
+       "t": "$main",
+       "z": 1
+      },
+      {
+       "f": "serif",
+       "t": "DELLA SALA",
+       "z": 0.3
+      },
+      {
+       "c": "#7A7468",
+       "e": "chateau",
+       "z": 2
+      },
+      {
+       "c": "#7A6A3A",
+       "f": "script",
+       "t": "$sub",
+       "z": 0.75
+      },
+      {
+       "c": "#D08A3A",
+       "e": "medal",
+       "z": 0.5
+      },
+      {
+       "f": "serif",
+       "ls": 0.14,
+       "t": "ANTINORI",
+       "z": 0.58
+      }
+     ]
+    },
+    "label": "#F0E7CC",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Castello della Sala",
+    "text": "CERVARO"
+   },
+   "w024": {
+    "cap": "#ECE8DF",
+    "font": "script",
+    "glass": "#E3D9B0",
+    "lab": {
+     "items": [
+      {
+       "f": "script",
+       "t": "$sub",
+       "z": 1
+      },
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.25
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.5
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Blanc de",
+    "text": "Lynch-Bages",
+    "wrap": "#ECE9E2"
+   },
+   "w025": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#3F4826",
+    "lab": {
+     "items": [
+      {
+       "f": "script",
+       "t": "DB",
+       "z": 1
+      },
+      {
+       "f": "serif",
+       "t": "Domaine Berthelemot",
+       "z": 0.42
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "z": 0.8
+      },
+      {
+       "f": "serif",
+       "t": "GRAND CRU",
+       "z": 0.42
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.42
+      },
+      {
+       "lines": 3,
+       "z": 0.9
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Grand Cru",
+    "text": "CORTON-CHARLEMAGNE"
+   },
+   "w026": {
+    "cap": "#C8243A",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "t": "VALPOLICELLA",
+       "z": 0.82
+      },
+      {
+       "f": "serif",
+       "t": "CLASSICO",
+       "z": 0.32
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      },
+      {
+       "c": "#C26A66",
+       "e": "crest",
+       "z": 2.6
+      },
+      {
+       "f": "serif",
+       "ls": 0.05,
+       "t": "$main",
+       "z": 0.8
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Valpolicella",
+    "text": "NOVAIA"
+   },
+   "w027": {
+    "cap": "#2B2B2B",
+    "font": "caps",
+    "glass": "#262B20",
+    "label": "#EDE6D6",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Escaravailles",
+    "text": "RASTEAU"
+   },
+   "w028": {
+    "cap": "#A9CDB4",
+    "font": "caps",
+    "glass": "#262B20",
+    "label": "#F1ECE0",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Boischampt",
+    "text": "JULIÉNAS"
+   },
+   "w029": {
+    "cap": "#D5652B",
+    "font": "caps",
+    "glass": "#262B20",
+    "label": "#ECE6DA",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Telmo Rodríguez",
+    "text": "DEHESA GAGO"
+   },
+   "w030": {
+    "cap": "#2B2B2B",
+    "font": "script",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "c": "#8A847A",
+       "e": "scene",
+       "z": 2.4
+      },
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.1
+      },
+      {
+       "f": "serif",
+       "t": "ROSSO DI MONTALCINO",
+       "z": 0.38
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.34
+      },
+      {
+       "f": "serif",
+       "ls": 0.2,
+       "t": "CORTONESI",
+       "z": 0.55
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Cortonesi",
+    "text": "La Mannella"
+   },
+   "w031": {
+    "cap": "#A32630",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "c": "#8A847A",
+       "e": "crest",
+       "z": 1.8
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "z": 0.95
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      },
+      {
+       "f": "script",
+       "t": "$sub",
+       "z": 0.9
+      },
+      {
+       "f": "serif",
+       "t": "· $vin ·",
+       "z": 0.45
+      },
+      {
+       "f": "serif",
+       "t": "DOMAINE STÉPHANE MAGNIEN",
+       "z": 0.33
+      }
+     ]
+    },
+    "label": "#F2EEE4",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Pur Pinot Noir",
+    "text": "Coteaux Bourguignons"
+   },
+   "w032": {
+    "cap": "#8F8B82",
+    "capBand": "#4A4740",
+    "capMark": "#F4F1EA",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "t": "CHÂTEAU",
+       "z": 0.38
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "z": 0.58
+      },
+      {
+       "c": "#6B6B6B",
+       "e": "chateau",
+       "z": 2.4
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.38
+      },
+      {
+       "f": "serif",
+       "t": "SAINT-ÉMILION GRAND CRU",
+       "z": 0.38
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#EDE6D6",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Saint-Émilion",
+    "text": "LA CROIX CHANTECAILLE"
+   },
+   "w034": {
+    "cap": "#7C8790",
+    "font": "caps",
+    "glass": "#262B20",
+    "lab": {
+     "frame": "#555555",
+     "frame2": "#888888",
+     "items": [
+      {
+       "f": "sans",
+       "t": "TENUTA di MONTEFOSCOLI",
+       "z": 0.42
+      },
+      {
+       "f": "sans",
+       "t": "$vin",
+       "z": 0.32
+      },
+      {
+       "c": "#2A241E",
+       "e": "ladder",
+       "z": 1.9
+      },
+      {
+       "f": "sans",
+       "t": "TERRE TOSCANE",
+       "z": 0.28
+      },
+      {
+       "f": "serif",
+       "t": "SANGIOVESE",
+       "z": 0.38
+      },
+      {
+       "f": "sans",
+       "t": "ITALIA",
+       "z": 0.28
+      }
+     ],
+     "shape": "oct"
+    },
+    "label": "#F1EBDC",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Santandrea",
+    "text": "MONTEFOSCOLI"
+   },
+   "w035": {
+    "cap": "#B8233A",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "ink": "#B3262E",
+     "items": [
+      {
+       "c": "#C0485A",
+       "e": "shield3",
+       "z": 2.2
+      },
+      {
+       "gap": 0.8
+      },
+      {
+       "c": "#2A241E",
+       "f": "serif",
+       "t": "CHÂTEAU",
+       "z": 0.4
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "wt": 700,
+       "z": 0.95
+      },
+      {
+       "c": "#2A241E",
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.42
+      },
+      {
+       "c": "#8A8A8A",
+       "lines": 2,
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Pessac-Léognan",
+    "text": "LAMOTHE-BOUSCAUT"
+   },
+   "w036": {
+    "cap": "#3E4245",
+    "font": "sans",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "t": "JEAN-MARC BURGAUD",
+       "z": 0.5
+      },
+      {
+       "rule": 1,
+       "w": 0.9
+      },
+      {
+       "f": "sans",
+       "ls": 0.12,
+       "t": "$main",
+       "z": 0.85
+      },
+      {
+       "lines": 1,
+       "z": 0.25
+      },
+      {
+       "f": "sans",
+       "ls": 0.1,
+       "t": "CÔTE DU PY",
+       "z": 0.45
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      }
+     ],
+     "y0": 0.07,
+     "y1": 0.31
+    },
+    "label": "#F1EBDD",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Jean-Marc Burgaud",
+    "text": "MORGON"
+   },
+   "w037": {
+    "cap": "#C8243A",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "ink": "#C9A54A",
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.2,
+       "t": "$vin",
+       "z": 0.55
+      },
+      {
+       "c": "#C9A54A",
+       "e": "crest",
+       "z": 1.9
+      },
+      {
+       "c": "#C9A54A",
+       "rule": 1,
+       "w": 0.9
+      },
+      {
+       "f": "serif",
+       "t": "CHÂTEAU",
+       "z": 0.4
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "z": 0.85
+      },
+      {
+       "f": "serif",
+       "t": "POMEROL",
+       "z": 0.75
+      },
+      {
+       "c": "#C9A54A",
+       "lines": 3,
+       "z": 0.8
+      },
+      {
+       "c": "#C9A54A",
+       "rule": 1,
+       "w": 0.9
+      }
+     ],
+     "y0": 0.06,
+     "y1": 0.58
+    },
+    "label": "#1A1614",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Pomerol",
+    "text": "FEYTIT-GUILLOT"
+   },
+   "w038": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.05,
+       "t": "RIOJA",
+       "z": 0.6
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      },
+      {
+       "c": "#555555",
+       "e": "medal",
+       "z": 0.9
+      },
+      {
+       "f": "serif",
+       "ls": 0.04,
+       "t": "$main",
+       "z": 1.25
+      },
+      {
+       "lines": 2,
+       "z": 0.6
+      },
+      {
+       "band": "#1F3A6B",
+       "items": [
+        {
+         "c": "#F4F1EA",
+         "f": "serif",
+         "ls": 0.2,
+         "t": "$vin",
+         "z": 0.75
+        }
+       ],
+       "z": 1.5
+      }
+     ],
+     "shape": "oct"
+    },
+    "label": "#EFE7D4",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Rioja",
+    "text": "URBINA"
+   },
+   "w039": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "ink": "#EDE6D6",
+     "items": [
+      {
+       "f": "serif",
+       "t": "AMARONE",
+       "z": 0.5
+      },
+      {
+       "f": "serif",
+       "t": "DELLA VALPOLICELLA",
+       "z": 0.46
+      },
+      {
+       "f": "serif",
+       "t": "CLASSICO",
+       "z": 0.3
+      },
+      {
+       "c": "#B4914A",
+       "e": "ornate",
+       "z": 2.6
+      },
+      {
+       "band": "#F2EFE8",
+       "items": [
+        {
+         "c": "#2A241E",
+         "f": "serif",
+         "ls": 0.05,
+         "t": "$main",
+         "z": 0.95
+        },
+        {
+         "c": "#2A241E",
+         "f": "serif",
+         "t": "AMARONE DELLA VALPOLICELLA",
+         "z": 0.28
+        }
+       ],
+       "z": 2.3
+      }
+     ]
+    },
+    "label": "#1F1C19",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Amarone",
+    "text": "NOVAIA"
+   },
+   "w040": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "ink": "#D8C08A",
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.1,
+       "t": "$main",
+       "z": 1.8
+      },
+      {
+       "f": "script",
+       "t": "de Cantenac Brown",
+       "z": 0.5
+      },
+      {
+       "c": "#B4914A",
+       "e": "chateau",
+       "z": 1.6
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.45
+      }
+     ]
+    },
+    "label": "#2A2522",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "de Cantenac Brown",
+    "text": "BRIO"
+   },
+   "w041": {
+    "cap": "#4A1F2A",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "flow": "center",
+     "ink": "#F0E0E8",
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.15,
+       "t": "$main",
+       "z": 1.2
+      }
+     ],
+     "shape": "strip",
+     "y0": 0.29,
+     "y1": 0.38
+    },
+    "label": "#8E2A55",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Old Vines Zinfandel",
+    "text": "TURLEY"
+   },
+   "w042": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "flow": "top",
+     "items": [
+      {
+       "gap": 0.4
+      },
+      {
+       "f": "script",
+       "t": "Barolo",
+       "z": 1.3
+      },
+      {
+       "f": "sans",
+       "t": "CASCINA NUOVA",
+       "z": 0.52
+      },
+      {
+       "f": "sans",
+       "t": "$vin",
+       "z": 0.34
+      },
+      {
+       "gap": 0.5
+      },
+      {
+       "band": "#1E1C1A",
+       "items": [
+        {
+         "c": "#EDE6D6",
+         "f": "sans",
+         "t": "AZIENDA AGRICOLA",
+         "z": 0.28
+        },
+        {
+         "c": "#EDE6D6",
+         "f": "serif",
+         "ls": 0.4,
+         "t": "$main",
+         "z": 0.9
+        }
+       ],
+       "z": 3.2
+      }
+     ]
+    },
+    "label": "#F1E6B8",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Barolo Cascina Nuova",
+    "text": "COGNO"
+   },
+   "w043": {
+    "cap": "#2B2B2B",
+    "font": "caps",
+    "glass": "#262B20",
+    "lab": {
+     "ink": "#EDE6D6",
+     "items": [
+      {
+       "f": "script",
+       "t": "Barbaresco",
+       "z": 1.35
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      },
+      {
+       "f": "script",
+       "t": "Rivetti",
+       "z": 0.8
+      },
+      {
+       "gap": 0.8
+      },
+      {
+       "f": "sans",
+       "t": "RISERVA",
+       "z": 0.34
+      },
+      {
+       "f": "sans",
+       "ls": 0.05,
+       "t": "$main",
+       "z": 0.75
+      }
+     ],
+     "y1": 0.4
+    },
+    "label": "#1E1C1A",
+    "seen": true,
+    "shape": "burgundy",
+    "shoulder": "#1E1C1A",
+    "shoulderText": "VENDEMMIA $vin",
+    "sub": "Barbaresco",
+    "text": "IL PILONE"
+   },
+   "w044": {
+    "cap": "#C8243A",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "ink": "#B3262E",
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.2,
+       "t": "ETNA ROSSO",
+       "z": 0.48
+      },
+      {
+       "c": "#8A8A8A",
+       "lines": 2,
+       "z": 0.5
+      },
+      {
+       "f": "serif",
+       "ls": 0.05,
+       "t": "$main",
+       "z": 0.92
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.4
+      },
+      {
+       "c": "#8A8A8A",
+       "lines": 4,
+       "z": 1.2
+      },
+      {
+       "c": "#2A241E",
+       "f": "serif",
+       "t": "PIETRO CACIORGNA",
+       "z": 0.34
+      }
+     ],
+     "y1": 0.47
+    },
+    "label": "#F1ECE1",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Etna Rosso",
+    "text": "N'ANTICCHIA"
+   },
+   "w045": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.34
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "wt": 700,
+       "z": 1.1
+      },
+      {
+       "c": "#4A4A40",
+       "e": "scene",
+       "z": 2.2
+      },
+      {
+       "f": "serif",
+       "t": "BRUNELLO DI",
+       "wt": 700,
+       "z": 0.72
+      },
+      {
+       "f": "serif",
+       "t": "MONTALCINO",
+       "wt": 700,
+       "z": 0.72
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      },
+      {
+       "e": "sig",
+       "z": 0.9
+      }
+     ]
+    },
+    "label": "#EFE7D4",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Brunello",
+    "text": "CERBAIA"
+   },
+   "w046": {
+    "cap": "#6E2B2B",
+    "font": "script",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.45
+      },
+      {
+       "c": "#B3262E",
+       "f": "sans",
+       "t": "APPELLATION CÔTE-RÔTIE CONTRÔLÉE",
+       "z": 0.28
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.4
+      },
+      {
+       "f": "sans",
+       "ls": 0.2,
+       "t": "JAMET",
+       "z": 0.45
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Jamet",
+    "text": "Côte Rôtie"
+   },
+   "w047": {
+    "cap": "#2B2B2B",
+    "emboss": true,
+    "font": "script",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.1,
+       "t": "LA REINE DES BOIS",
+       "z": 0.42
+      },
+      {
+       "c": "#3A3A3A",
+       "e": "bird",
+       "z": 2.2
+      },
+      {
+       "f": "script",
+       "t": "Domaine de la Mordorée",
+       "z": 0.85
+      },
+      {
+       "f": "serif",
+       "t": "CHÂTEAUNEUF-DU-PAPE",
+       "z": 0.52
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.4
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      }
+     ],
+     "shape": "deckle"
+    },
+    "label": "#EFE6CF",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Châteauneuf-du-Pape",
+    "text": "Mordorée"
+   },
+   "w048": {
+    "cap": "#2B2B2B",
+    "font": "script",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "ls": 0.1,
+       "t": "CUVÉE ATHÉNAIS",
+       "z": 0.42
+      },
+      {
+       "c": "#555555",
+       "e": "medal",
+       "z": 0.6
+      },
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.35
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      },
+      {
+       "f": "serif",
+       "ls": 0.12,
+       "t": "GONET · MÉDEVILLE",
+       "z": 0.48
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#F2EEE4",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Gonet-Médeville",
+    "text": "Ambonnay"
+   },
+   "w049": {
+    "cap": "#9E2B2B",
+    "font": "script",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.15
+      },
+      {
+       "f": "sans",
+       "ls": 0.05,
+       "t": "VOLNAY 1ER CRU",
+       "z": 0.58
+      },
+      {
+       "lines": 1,
+       "z": 0.3
+      },
+      {
+       "f": "sans",
+       "t": "$vin",
+       "z": 0.52
+      },
+      {
+       "rule": 1,
+       "w": 0.8
+      },
+      {
+       "f": "sans",
+       "ls": 0.14,
+       "t": "DOMAINE de MONTILLE",
+       "z": 0.52
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Volnay 1er Cru",
+    "text": "Les Taillepieds"
+   },
+   "w051": {
+    "cap": "#7F96A8",
+    "font": "serif",
+    "glass": "#F3C9B8",
+    "lab": {
+     "items": [
+      {
+       "c": "#7F96A8",
+       "e": "medal",
+       "z": 0.8
+      },
+      {
+       "f": "script",
+       "t": "Château",
+       "z": 0.6
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "z": 0.75
+      },
+      {
+       "f": "script",
+       "t": "rosé",
+       "z": 0.45
+      },
+      {
+       "lines": 2,
+       "z": 0.4
+      }
+     ],
+     "shape": "arch"
+    },
+    "label": "#F1E6D6",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Rosé",
+    "text": "D'OLLIÈRES"
+   },
+   "w052": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#2A2F22",
+    "lab": {
+     "flow": "top",
+     "items": [
+      {
+       "gap": 0.4
+      },
+      {
+       "al": "l",
+       "rule": 1,
+       "w": 0.84
+      },
+      {
+       "al": "l",
+       "f": "serif",
+       "t": "$sub",
+       "z": 0.95
+      },
+      {
+       "gap": 5.2
+      },
+      {
+       "al": "l",
+       "f": "serif",
+       "t": "$main",
+       "z": 1.1
+      }
+     ],
+     "y0": 0.08,
+     "y1": 0.46
+    },
+    "label": "#F2E21C",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Karambolage",
+    "text": "awm"
+   },
+   "w053": {
+    "cap": "#ECE8DF",
+    "font": "serif",
+    "glass": "#3E3A30",
+    "lab": {
+     "items": [
+      {
+       "c": "#555555",
+       "e": "crown",
+       "z": 1.1
+      },
+      {
+       "f": "script",
+       "t": "Château d’",
+       "z": 0.5
+      },
+      {
+       "f": "serif",
+       "ls": 0.08,
+       "t": "$main",
+       "z": 1
+      },
+      {
+       "f": "serif",
+       "ls": 0.1,
+       "t": "TAVEL",
+       "z": 0.4
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "medal": "#F4F1EA",
+    "medalRing": "#8A8A8A",
+    "seen": true,
+    "shape": "burgundy",
+    "sub": "Tavel",
+    "text": "AQUÉRIA"
+   },
+   "w054": {
+    "cap": "#B77A5A",
+    "font": "script",
+    "glass": "#F2D7C2",
+    "lab": {
+     "items": [
+      {
+       "f": "sans",
+       "t": "DOMAINES",
+       "z": 0.34
+      },
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 2
+      },
+      {
+       "f": "serif",
+       "ls": 0.12,
+       "t": "CLOS",
+       "z": 0.5
+      },
+      {
+       "f": "serif",
+       "ls": 0.12,
+       "t": "MIREILLE",
+       "z": 0.5
+      },
+      {
+       "lines": 2,
+       "z": 0.4
+      }
+     ],
+     "shape": "arch",
+     "w": 0.9
+    },
+    "label": "#F0E9DB",
+    "neck": "#F4F1EA",
+    "seen": true,
+    "shape": "amphora",
+    "sub": "Clos Mireille",
+    "text": "Ott*"
+   },
+   "w056": {
+    "cap": "#2B2B2B",
+    "font": "script",
+    "glass": "#26301F",
+    "lab": {
+     "items": [
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.2
+      },
+      {
+       "c": "#3A3A3A",
+       "e": "scene",
+       "z": 2.2
+      },
+      {
+       "f": "script",
+       "t": "Breton",
+       "z": 0.4
+      },
+      {
+       "f": "serif",
+       "ls": 0.12,
+       "t": "VOUVRAY",
+       "z": 0.36
+      }
+     ]
+    },
+    "label": "#EFE7D4",
+    "seen": true,
+    "shape": "champagne",
+    "sub": "Vouvray",
+    "text": "La Dilettante"
+   },
+   "w057": {
+    "cap": "#C9A54A",
+    "font": "sans",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "c": "#9AA3AE",
+       "e": "tower",
+       "z": 2
+      },
+      {
+       "c": "#6B6B6B",
+       "f": "sans",
+       "ls": 0.12,
+       "t": "$main",
+       "z": 0.68
+      },
+      {
+       "f": "sans",
+       "ls": 0.2,
+       "t": "BRUT",
+       "z": 0.4
+      },
+      {
+       "f": "sans",
+       "t": "$vin",
+       "z": 0.34
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "medal": "#F4F1EA",
+    "medalRing": "#8FA3B5",
+    "seen": true,
+    "shape": "champagne",
+    "sub": "Brut",
+    "text": "HERBERT HALL"
+   },
+   "w059": {
+    "cap": "#C9A54A",
+    "font": "sans",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "c": "#9AA3AE",
+       "e": "tower",
+       "z": 2
+      },
+      {
+       "c": "#6B6B6B",
+       "f": "sans",
+       "ls": 0.12,
+       "t": "$main",
+       "z": 0.68
+      },
+      {
+       "f": "sans",
+       "ls": 0.2,
+       "t": "BRUT ROSÉ",
+       "z": 0.4
+      },
+      {
+       "f": "sans",
+       "t": "$vin",
+       "z": 0.34
+      }
+     ]
+    },
+    "label": "#E9B9B4",
+    "medal": "#F2D3CF",
+    "medalRing": "#C98A86",
+    "seen": true,
+    "shape": "champagne",
+    "sub": "Brut Rosé",
+    "text": "HERBERT HALL"
+   },
+   "w060": {
+    "cap": "#B9BCC0",
+    "font": "caps",
+    "glass": "#262B20",
+    "lab": {
+     "items": [
+      {
+       "f": "serif",
+       "t": "CHAMPAGNE",
+       "z": 0.3
+      },
+      {
+       "f": "serif",
+       "ls": 0.06,
+       "t": "$main",
+       "z": 0.7
+      },
+      {
+       "c": "#8A847A",
+       "e": "scene",
+       "z": 2.2
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#F2EEE4",
+    "seen": true,
+    "shape": "champagne",
+    "sub": "La Réserve",
+    "text": "BONNET-GILMERT"
+   },
+   "w063": {
+    "cap": "#E3CFC2",
+    "font": "serif",
+    "glass": "#C98E7E",
+    "lab": {
+     "items": [
+      {
+       "c": "#2A241E",
+       "e": "swirl",
+       "z": 1.6
+      },
+      {
+       "f": "serif",
+       "t": "CHAMPAGNE",
+       "z": 0.34
+      },
+      {
+       "f": "serif",
+       "t": "$main",
+       "z": 0.62
+      },
+      {
+       "f": "script",
+       "t": "$sub",
+       "z": 0.5
+      }
+     ]
+    },
+    "label": "#D9A441",
+    "seen": true,
+    "shape": "champagne",
+    "sub": "Brut Rosé",
+    "text": "BILLECART-SALMON"
+   },
+   "w067": {
+    "cap": "#C9A54A",
+    "font": "serif",
+    "glass": "#E9DDB0",
+    "lab": {
+     "items": [
+      {
+       "c": "#C9A54A",
+       "e": "medal",
+       "z": 2
+      },
+      {
+       "f": "serif",
+       "ls": 0.1,
+       "t": "$main",
+       "z": 0.8
+      },
+      {
+       "f": "serif",
+       "t": "$sub",
+       "z": 0.4
+      }
+     ]
+    },
+    "label": "#EFE7D4",
+    "seen": true,
+    "shape": "champagne",
+    "sub": "Louis Roederer",
+    "text": "CRISTAL",
+    "wrap": "#E8901F"
+   },
+   "w068": {
+    "cap": "#2B2B2B",
+    "font": "sans",
+    "glass": "#1E1A24",
+    "lab": {
+     "flow": "top",
+     "ink": "#F4F1EA",
+     "items": [
+      {
+       "gap": 0.6
+      },
+      {
+       "f": "sans",
+       "t": "$main",
+       "wt": 800,
+       "z": 1.9
+      },
+      {
+       "f": "sans",
+       "ls": 0.1,
+       "t": "MAS AMIEL",
+       "z": 0.55
+      },
+      {
+       "gap": 1
+      },
+      {
+       "f": "sans",
+       "t": "VINTAGE",
+       "z": 0.34
+      },
+      {
+       "f": "sans",
+       "t": "$vin",
+       "z": 0.34
+      }
+     ],
+     "y1": 0.45
+    },
+    "label": "#5B3FA8",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Maury",
+    "text": "MA"
+   },
+   "w070": {
+    "cap": "#B8B23A",
+    "emboss": true,
+    "font": "sans",
+    "glass": "#1A1714",
+    "lab": {
+     "ink": "#EDE6D6",
+     "items": [
+      {
+       "f": "sans",
+       "ls": 0.1,
+       "t": "PORTO",
+       "z": 0.42
+      },
+      {
+       "f": "script",
+       "t": "Niepoort",
+       "z": 1.25
+      },
+      {
+       "f": "sans",
+       "t": "SINCE 1842",
+       "z": 0.24
+      },
+      {
+       "f": "sans",
+       "ls": 0.1,
+       "t": "$sub",
+       "wt": 800,
+       "z": 1.4
+      },
+      {
+       "f": "sans",
+       "t": "LATE BOTTLED VINTAGE",
+       "z": 0.24
+      },
+      {
+       "f": "sans",
+       "ls": 0.05,
+       "t": "$vin",
+       "wt": 800,
+       "z": 1.2
+      },
+      {
+       "lines": 4,
+       "z": 1.2
+      }
+     ]
+    },
+    "label": "#1E1C1A",
+    "seen": true,
+    "shape": "port",
+    "sub": "LBV",
+    "text": "NIEPOORT"
+   },
+   "w071": {
+    "cap": "#2B2B2B",
+    "font": "script",
+    "glass": "#E3CF8E",
+    "lab": {
+     "items": [
+      {
+       "c": "#555555",
+       "e": "crest",
+       "z": 1
+      },
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.2
+      },
+      {
+       "f": "serif",
+       "t": "DE",
+       "z": 0.3
+      },
+      {
+       "f": "serif",
+       "t": "RABAUD-PROMIS",
+       "z": 0.58
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.34
+      },
+      {
+       "f": "serif",
+       "ls": 0.1,
+       "t": "SAUTERNES",
+       "z": 0.4
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Rabaud-Promis",
+    "text": "Promesse"
+   },
+   "w072": {
+    "cap": "#C9A54A",
+    "font": "script",
+    "glass": "#B86A48",
+    "lab": {
+     "items": [
+      {
+       "f": "script",
+       "t": "$main",
+       "z": 1.1
+      },
+      {
+       "lines": 2,
+       "z": 0.5
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.38
+      }
+     ]
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Barsac",
+    "text": "Château Climens"
+   },
+   "w073": {
+    "cap": "#E4DFD4",
+    "font": "script",
+    "glass": "#1F241B",
+    "lab": {
+     "items": [
+      {
+       "c": "#555555",
+       "e": "chateau",
+       "z": 2.4
+      },
+      {
+       "f": "script",
+       "t": "Château $main",
+       "z": 0.7
+      },
+      {
+       "f": "sans",
+       "ls": 0.1,
+       "t": "$sub",
+       "z": 0.45
+      }
+     ],
+     "y1": 0.37
+    },
+    "label": "#F4F1EA",
+    "seen": true,
+    "shape": "flute",
+    "sub": "Les Rouannières",
+    "text": "Pierre-Bise"
+   },
+   "w074": {
+    "cap": "#E9E4D8",
+    "emboss": true,
+    "font": "sans",
+    "glass": "#1A1714",
+    "lab": {
+     "ink": "#EDE6D6",
+     "items": [
+      {
+       "f": "script",
+       "t": "Niepoort",
+       "z": 1.25
+      },
+      {
+       "f": "sans",
+       "ls": 0.1,
+       "t": "WHITE COLHEITA",
+       "wt": 800,
+       "z": 0.45
+      },
+      {
+       "f": "sans",
+       "ls": 0.05,
+       "t": "$vin",
+       "wt": 800,
+       "z": 1.2
+      },
+      {
+       "lines": 3,
+       "z": 1
+      }
+     ]
+    },
+    "label": "#1E1C1A",
+    "seen": true,
+    "shape": "port",
+    "sub": "Colheita",
+    "text": "NIEPOORT"
+   },
+   "w075": {
+    "cap": "#2B2B2B",
+    "font": "serif",
+    "glass": "#1A1714",
+    "lab": {
+     "ink": "#C9A54A",
+     "items": [
+      {
+       "c": "#C9A54A",
+       "rule": 1,
+       "w": 0.9
+      },
+      {
+       "f": "serif",
+       "ls": 0.2,
+       "t": "$main",
+       "z": 1.6
+      },
+      {
+       "c": "#C9A54A",
+       "e": "crest",
+       "z": 1
+      },
+      {
+       "f": "script",
+       "t": "Vin Santo",
+       "z": 0.6
+      },
+      {
+       "f": "script",
+       "t": "di Montepulciano",
+       "z": 0.45
+      },
+      {
+       "f": "serif",
+       "t": "$vin",
+       "z": 0.4
+      },
+      {
+       "c": "#C9A54A",
+       "rule": 1,
+       "w": 0.9
+      }
+     ]
+    },
+    "label": "#1E1A18",
+    "medal": "#F4F1EA",
+    "seen": true,
+    "shape": "bordeaux",
+    "sub": "Vin Santo",
+    "text": "DEI"
+   },
+   "w076": {
+    "box": {
+     "c": "#1E1C1A",
+     "f": "script",
+     "ink": "#C9A54A",
+     "text": "Devaux"
+    },
+    "cap": "#C9A54A",
+    "font": "caps",
+    "glass": "#262B20",
+    "label": "#D6A33C",
+    "seen": true,
+    "shape": "champagne",
+    "sub": "Cuvée D",
+    "text": "DEVAUX"
+   },
+   "w078": {
+    "box": {
+     "c": "#1E1C1A",
+     "f": "script",
+     "ink": "#C9A54A",
+     "text": "Devaux"
+    },
+    "cap": "#C9A54A",
+    "font": "caps",
+    "glass": "#262B20",
+    "label": "#D6A33C",
+    "seen": true,
+    "shape": "champagne",
+    "sub": "Cuvée D",
+    "text": "DEVAUX"
+   }
   }
  },
  "wines": [
@@ -451,6 +3337,7 @@
    "section": "white",
    "style": "Muscadet",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Château du Coing de St. Fiacre",
@@ -468,6 +3355,7 @@
    "section": "white",
    "style": "Trentino Sauvignon Blanc",
    "vintage": "2025",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Cantina Toblino",
@@ -485,6 +3373,7 @@
    "section": "white",
    "style": "Albariño",
    "vintage": "2025",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Terras Gauda",
@@ -502,6 +3391,7 @@
    "section": "white",
    "style": "Riesling",
    "vintage": "2020",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine Rolly Gassmann",
@@ -519,6 +3409,7 @@
    "section": "white",
    "style": "English White",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Davenport Vineyards",
@@ -536,6 +3427,7 @@
    "section": "white",
    "style": "Grüner Veltliner",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "AWM",
@@ -553,6 +3445,7 @@
    "section": "white",
    "style": "Chablis",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Domaine Courtault Michelet",
@@ -570,6 +3463,7 @@
    "section": "white",
    "style": "Etna Bianco",
    "vintage": "2025",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Pietro Caciorgna",
@@ -587,6 +3481,7 @@
    "section": "white",
    "style": "Savennières",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine FL",
@@ -604,6 +3499,7 @@
    "section": "white",
    "style": "Pessac-Léognan Blanc",
    "vintage": "2021",
+   "special": false,
    "ml": 750,
    "pour": "COR",
    "producer": "Château Lamothe Bouscaut",
@@ -621,6 +3517,7 @@
    "section": "white",
    "style": "Soave",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Le Battistelle",
@@ -638,6 +3535,7 @@
    "section": "white",
    "style": "Costa Toscana IGT",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Tenuta di Montefoscoli",
@@ -655,6 +3553,7 @@
    "section": "white",
    "style": "Pouilly-Fumé",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Jonathan Didier Pabiot",
@@ -672,6 +3571,7 @@
    "section": "white",
    "style": "Friuli White",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Scarbolo",
@@ -689,6 +3589,7 @@
    "section": "white",
    "style": "Saint-Romain Blanc",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine Germain",
@@ -706,6 +3607,7 @@
    "section": "white",
    "style": "Chablis 1er Cru",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine Garnier",
@@ -723,6 +3625,7 @@
    "section": "white",
    "style": "Châteauneuf-du-Pape Blanc",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "COR",
    "producer": "Domaine Saint-Michel",
@@ -740,6 +3643,7 @@
    "section": "white",
    "style": "White (Catalonia)",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Pastorello y Raventós",
@@ -757,6 +3661,7 @@
    "section": "white",
    "style": "Condrieu",
    "vintage": "2025",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Yves Cuilleron",
@@ -774,6 +3679,7 @@
    "section": "white",
    "style": "Sancerre",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Claude Riffault",
@@ -791,6 +3697,7 @@
    "section": "white",
    "style": "Chardonnay (California)",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Liquid Farm",
@@ -808,6 +3715,7 @@
    "section": "white",
    "style": "Chassagne-Montrachet",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine Thomas Morey",
@@ -825,6 +3733,7 @@
    "section": "white",
    "style": "Cervaro",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Castello della Sala",
@@ -842,6 +3751,7 @@
    "section": "white",
    "style": "Bordeaux Blanc",
    "vintage": "2020",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Château Lynch-Bages",
@@ -859,6 +3769,7 @@
    "section": "white",
    "style": "Corton-Charlemagne Grand Cru",
    "vintage": "2022",
+   "special": false,
    "ml": 750,
    "pour": "COR",
    "producer": "Domaine Berthelemot",
@@ -876,6 +3787,7 @@
    "section": "red",
    "style": "Valpolicella",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Novaia",
@@ -893,6 +3805,7 @@
    "section": "red",
    "style": "Rasteau",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine des Escaravailles",
@@ -910,6 +3823,7 @@
    "section": "red",
    "style": "Juliénas (Beaujolais Cru)",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine Boischampt",
@@ -927,6 +3841,7 @@
    "section": "red",
    "style": "Toro",
    "vintage": "2025",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Telmo Rodríguez",
@@ -944,6 +3859,7 @@
    "section": "red",
    "style": "Rosso di Montalcino",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Cortonesi",
@@ -961,6 +3877,7 @@
    "section": "red",
    "style": "Coteaux Bourguignons",
    "vintage": "2022",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Domaine Stéphane Magnien",
@@ -978,6 +3895,7 @@
    "section": "red",
    "style": "Saint-Émilion (under £18)",
    "vintage": "2022",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "La Croix Chantecaille",
@@ -995,6 +3913,7 @@
    "section": "red",
    "style": "Saperavi (Qvevri, Georgia)",
    "vintage": "2022",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Khaketi",
@@ -1012,6 +3931,7 @@
    "section": "red",
    "style": "Costa Toscana IGT",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Tenuta di Montefoscoli",
@@ -1029,6 +3949,7 @@
    "section": "red",
    "style": "Pessac-Léognan",
    "vintage": "2020",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Château Lamothe Bouscaut",
@@ -1046,6 +3967,7 @@
    "section": "red",
    "style": "Morgon (Beaujolais Cru)",
    "vintage": "2025",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Jean-Marc Burgaud",
@@ -1063,6 +3985,7 @@
    "section": "red",
    "style": "Pomerol",
    "vintage": "2018",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Château Feytit Guillot",
@@ -1080,6 +4003,7 @@
    "section": "red",
    "style": "Rioja",
    "vintage": "2004",
+   "special": false,
    "ml": 750,
    "pour": "COR",
    "producer": "Bodegas Urbina",
@@ -1097,6 +4021,7 @@
    "section": "red",
    "style": "Amarone della Valpolicella (Speri requested - not available)",
    "vintage": "2021",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Novaia",
@@ -1114,6 +4039,7 @@
    "section": "red",
    "style": "Margaux (2nd wine, under £30)",
    "vintage": "2019",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Château Cantenac Brown",
@@ -1131,6 +4057,7 @@
    "section": "red",
    "style": "Zinfandel (California)",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Turley Cellars",
@@ -1148,6 +4075,7 @@
    "section": "red",
    "style": "Barolo",
    "vintage": "2020",
+   "special": false,
    "ml": 750,
    "pour": "COR",
    "producer": "Elvio Cogno",
@@ -1165,6 +4093,7 @@
    "section": "red",
    "style": "Barbaresco",
    "vintage": "2021",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Cascina Vano",
@@ -1182,6 +4111,7 @@
    "section": "red",
    "style": "Etna Rosso",
    "vintage": "2020",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Pietro Caciorgna",
@@ -1199,6 +4129,7 @@
    "section": "red",
    "style": "Brunello di Montalcino",
    "vintage": "2020",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Cerbaia",
@@ -1216,6 +4147,7 @@
    "section": "red",
    "style": "Côte-Rôtie",
    "vintage": "2018",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Jean-Luc Jamet",
@@ -1233,6 +4165,7 @@
    "section": "red",
    "style": "Châteauneuf-du-Pape",
    "vintage": "2019",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine de la Mordorée",
@@ -1250,6 +4183,7 @@
    "section": "red",
    "style": "Coteaux Champenois Red",
    "vintage": "2018",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Gonet-Médeville",
@@ -1267,6 +4201,7 @@
    "section": "red",
    "style": "Volnay",
    "vintage": "2022",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine de Montille",
@@ -1284,6 +4219,7 @@
    "section": "red",
    "style": "Margaux (2nd wine)",
    "vintage": "2008",
+   "special": false,
    "ml": 750,
    "pour": "COR",
    "producer": "Château Margaux",
@@ -1301,6 +4237,7 @@
    "section": "rose",
    "style": "Provence Rosé",
    "vintage": "2025",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Château d’Ollières",
@@ -1318,6 +4255,7 @@
    "section": "rose",
    "style": "Zweigelt Rosé",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "AWM",
@@ -1335,6 +4273,7 @@
    "section": "rose",
    "style": "Tavel Rosé (aged)",
    "vintage": "2023",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Château d’Aquéria",
@@ -1352,6 +4291,7 @@
    "section": "rose",
    "style": "Côtes de Provence Rosé",
    "vintage": "2024",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine Ott",
@@ -1369,6 +4309,7 @@
    "section": "sparkling",
    "style": "Franciacorta",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Corteaura",
@@ -1386,6 +4327,7 @@
    "section": "sparkling",
    "style": "Vouvray Brut",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Domaine Breton",
@@ -1403,6 +4345,7 @@
    "section": "sparkling",
    "style": "English Sparkling",
    "vintage": "2022",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Herbert Hall",
@@ -1420,6 +4363,7 @@
    "section": "sparkling",
    "style": "English Sparkling Rosé",
    "vintage": "2022",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Herbert Hall",
@@ -1437,6 +4381,7 @@
    "section": "sparkling",
    "style": "Blanc de Blancs",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Bonnet Gilmert",
@@ -1454,6 +4399,7 @@
    "section": "sparkling",
    "style": "Champagne",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Pol Roger",
@@ -1471,6 +4417,7 @@
    "section": "sparkling",
    "style": "Blanc de Noirs",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Domaine Eric Taillet",
@@ -1488,6 +4435,7 @@
    "section": "sparkling",
    "style": "Champagne Rosé",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Billecart-Salmon",
@@ -1505,6 +4453,7 @@
    "section": "sparkling",
    "style": "Champagne",
    "vintage": "2018",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Pol Roger",
@@ -1522,6 +4471,7 @@
    "section": "sparkling",
    "style": "Champagne Rosé",
    "vintage": "2019",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Pol Roger",
@@ -1539,6 +4489,7 @@
    "section": "sparkling",
    "style": "Champagne (prestige cuvée)",
    "vintage": "2015",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Pol Roger",
@@ -1556,6 +4507,7 @@
    "section": "sparkling",
    "style": "Champagne (prestige cuvée)",
    "vintage": "2015",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Louis Roederer",
@@ -1573,15 +4525,16 @@
    "section": "sweet",
    "style": "Maury (Vin Doux Naturel)",
    "vintage": "2023",
+   "special": false,
    "ml": 375,
-   "pour": "",
+   "pour": "Y",
    "producer": "Domaine Mas Amiel",
    "cuvee": "",
    "appellation": "Maury, Roussillon",
    "region": "Roussillon",
    "menuNote": "",
-   "bottle": 79,
-   "glass": null,
+   "bottle": 75,
+   "glass": 14,
    "g175": null,
    "carafe": null
   },
@@ -1590,6 +4543,7 @@
    "section": "sweet",
    "style": "White Port",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Niepoort",
@@ -1597,7 +4551,7 @@
    "appellation": "Douro, Portugal",
    "region": "Portugal",
    "menuNote": "",
-   "bottle": 120,
+   "bottle": 129,
    "glass": 12,
    "g175": null,
    "carafe": null
@@ -1607,6 +4561,7 @@
    "section": "sweet",
    "style": "Late Bottled Vintage Port",
    "vintage": "2020",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Niepoort",
@@ -1614,7 +4569,7 @@
    "appellation": "Douro, Portugal",
    "region": "Portugal",
    "menuNote": "",
-   "bottle": 130,
+   "bottle": 139,
    "glass": 13,
    "g175": null,
    "carafe": null
@@ -1624,6 +4579,7 @@
    "section": "sweet",
    "style": "Sauternes",
    "vintage": "2018",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Château Rabaud-Promis",
@@ -1631,7 +4587,7 @@
    "appellation": "Sauternes, Bordeaux",
    "region": "Bordeaux",
    "menuNote": "",
-   "bottle": 120,
+   "bottle": 129,
    "glass": 12,
    "g175": null,
    "carafe": null
@@ -1641,6 +4597,7 @@
    "section": "sweet",
    "style": "Barsac (1er Cru Classé)",
    "vintage": "2009",
+   "special": false,
    "ml": 375,
    "pour": "",
    "producer": "Château Climens",
@@ -1658,15 +4615,16 @@
    "section": "sweet",
    "style": "Coteaux du Layon",
    "vintage": "2022",
+   "special": false,
    "ml": 500,
-   "pour": "",
+   "pour": "Y",
    "producer": "Pierre Bise",
    "cuvee": "Les Rouannières",
    "appellation": "Coteaux du Layon, Loire",
    "region": "Loire",
    "menuNote": "",
-   "bottle": 134,
-   "glass": null,
+   "bottle": 129,
+   "glass": 18,
    "g175": null,
    "carafe": null
   },
@@ -1675,6 +4633,7 @@
    "section": "sweet",
    "style": "Colheita White Port",
    "vintage": "2012",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Niepoort",
@@ -1682,7 +4641,7 @@
    "appellation": "Douro, Portugal",
    "region": "Portugal",
    "menuNote": "",
-   "bottle": 170,
+   "bottle": 182,
    "glass": 17,
    "g175": null,
    "carafe": null
@@ -1692,6 +4651,7 @@
    "section": "sweet",
    "style": "Vin Santo di Montepulciano",
    "vintage": "2018",
+   "special": false,
    "ml": 375,
    "pour": "Y",
    "producer": "Caterina Dei",
@@ -1699,7 +4659,7 @@
    "appellation": "Vin Santo di Montepulciano, Tuscany",
    "region": "Italy",
    "menuNote": "",
-   "bottle": 195,
+   "bottle": 209,
    "glass": 39,
    "g175": null,
    "carafe": null
@@ -1709,6 +4669,7 @@
    "section": "sparkling",
    "style": "Champagne",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Devaux",
@@ -1726,6 +4687,7 @@
    "section": "sparkling",
    "style": "Champagne Rosé",
    "vintage": "NV",
+   "special": false,
    "ml": 750,
    "pour": "Y",
    "producer": "Devaux",
@@ -1743,6 +4705,7 @@
    "section": "sparkling",
    "style": "Champagne (magnum)",
    "vintage": "NV",
+   "special": false,
    "ml": 1500,
    "pour": "",
    "producer": "Devaux",
@@ -1760,6 +4723,7 @@
    "section": "sparkling",
    "style": "Champagne (prestige cuvée)",
    "vintage": "2013",
+   "special": false,
    "ml": 750,
    "pour": "",
    "producer": "Devaux",
@@ -1770,6 +4734,114 @@
    "bottle": 294,
    "glass": null,
    "g175": null,
+   "carafe": null
+  },
+  {
+   "id": "wmwdlynj23e6",
+   "section": "red",
+   "style": "Dogliani",
+   "vintage": "2016",
+   "special": true,
+   "ml": 750,
+   "pour": "",
+   "producer": "San Fereolo",
+   "cuvee": "",
+   "appellation": "Dogliani, Piedmont",
+   "region": "Italy",
+   "menuNote": "",
+   "bottle": 162,
+   "glass": null,
+   "g175": null,
+   "carafe": null
+  },
+  {
+   "id": "wmwrnzjfwiu6",
+   "section": "white",
+   "style": "Trebbiano/Garganega",
+   "vintage": "2024",
+   "special": true,
+   "ml": 750,
+   "pour": "",
+   "producer": "Ponte Pietra",
+   "cuvee": "Trebbiano/Garganega",
+   "appellation": "Veneto, Italy",
+   "region": "Italy",
+   "menuNote": "",
+   "bottle": 50,
+   "glass": null,
+   "g175": null,
+   "carafe": null
+  },
+  {
+   "id": "wmwrnzjg6w8v",
+   "section": "red",
+   "style": "Merlot/Corvina",
+   "vintage": "2025",
+   "special": true,
+   "ml": 750,
+   "pour": "",
+   "producer": "Ponte Pietra",
+   "cuvee": "Merlot/Corvina",
+   "appellation": "Veneto, Italy",
+   "region": "Italy",
+   "menuNote": "",
+   "bottle": 50,
+   "glass": null,
+   "g175": null,
+   "carafe": null
+  },
+  {
+   "id": "wmwwd62rn0f8",
+   "section": "sweet",
+   "style": "Moscato Passito di Strevi",
+   "vintage": "2020",
+   "special": false,
+   "ml": 375,
+   "pour": "Y",
+   "producer": "Marenco",
+   "cuvee": "Passri'",
+   "appellation": "Moscato Passito di Strevi, Piedmont",
+   "region": "Italy",
+   "menuNote": "",
+   "bottle": 107,
+   "glass": 20,
+   "g175": null,
+   "carafe": null
+  },
+  {
+   "id": "wmwz7flbl84d",
+   "section": "white",
+   "style": "Bourgogne Blanc",
+   "vintage": "2022",
+   "special": true,
+   "ml": 750,
+   "pour": "",
+   "producer": "Domaine de Montille",
+   "cuvee": "Le Clos du Château",
+   "appellation": "Bourgogne Blanc, Burgundy",
+   "region": "Burgundy",
+   "menuNote": "",
+   "bottle": 171,
+   "glass": null,
+   "g175": null,
+   "carafe": null
+  },
+  {
+   "id": "wmx0cd2po2b4",
+   "section": "sparkling",
+   "style": "Alcohol-free sparkling",
+   "vintage": "NV",
+   "special": true,
+   "ml": 750,
+   "pour": "Y",
+   "producer": "Bolle",
+   "cuvee": "Blanc de Blancs",
+   "appellation": "Alcohol-free sparkling",
+   "region": "",
+   "menuNote": "",
+   "bottle": 84,
+   "glass": 14,
+   "g175": 20,
    "carafe": null
   }
  ]

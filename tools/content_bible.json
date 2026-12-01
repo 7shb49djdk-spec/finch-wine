@@ -1421,6 +1421,7 @@
  },
  "w068": {
   "food": [
+   "Our chocolate cremoso",
    "Dark chocolate fondant or tart",
    "Chocolate and cherry desserts",
    "Blue cheese",
@@ -1490,6 +1491,7 @@
  },
  "w071": {
   "food": [
+   "Our beignets",
    "Foie gras terrine with brioche",
    "Roquefort or other blue cheese",
    "Lemon tart",
@@ -1533,6 +1535,7 @@
  },
  "w073": {
   "food": [
+   "Our lemon meringue pie",
    "Blue cheese",
    "Tarte Tatin or poached pear",
    "Foie gras",
@@ -1576,6 +1579,7 @@
  },
  "w075": {
   "food": [
+   "Our tiramisu",
    "Cantucci for dipping",
    "Aged Pecorino di Pienza",
    "Panforte or panpepato",
@@ -1674,5 +1678,110 @@
    "https://www.libertywines.co.uk/our-portfolio/DE116-stenope"
   ],
   "vintageNote": "2013 was a late harvest after a wet spring; a warm, dry July and August ripened the grapes well."
+ },
+ "wmwwd62rn0f8": {
+  "food": [
+   "Our honey and brandy semifreddo",
+   "Blue cheese",
+   "Foie gras",
+   "Almond or fruit tarts"
+  ],
+  "abv": "13%",
+  "style": {
+   "profile": "Sweet wine",
+   "body": "full",
+   "sweetness": "sweet",
+   "acidity": "medium",
+   "oak": "subtle"
+  },
+  "sources": [
+   "https://viaswine.com/wp-content/uploads/MarencoPassri.pdf"
+  ]
+ },
+ "wmwdlynj23e6": {
+  "food": [
+   "Pot roast or braised beef",
+   "Wild mushroom risotto",
+   "Duck confit",
+   "Salumi"
+  ],
+  "abv": "14.5%",
+  "style": {
+   "profile": "Medium & savoury red",
+   "body": "medium",
+   "sweetness": "dry",
+   "acidity": "high",
+   "tannin": "medium",
+   "oak": "none"
+  },
+  "sources": [
+   "https://sommselect.com/products/somm2309-sf16doglni-750"
+  ]
+ },
+ "wmwrnzjfwiu6": {
+  "food": [
+   "Aperitif",
+   "Fritto misto",
+   "Salads",
+   "Light pasta"
+  ],
+  "abv": "12.5%",
+  "style": {
+   "profile": "Crisp & mineral white",
+   "body": "light",
+   "sweetness": "dry",
+   "acidity": "medium",
+   "oak": "none"
+  },
+  "sources": []
+ },
+ "wmwrnzjg6w8v": {
+  "food": [
+   "Pizza and pasta",
+   "Charcuterie",
+   "Burgers"
+  ],
+  "abv": "12%",
+  "style": {
+   "profile": "Light & fresh red",
+   "body": "light",
+   "sweetness": "dry",
+   "acidity": "medium",
+   "tannin": "low",
+   "oak": "none"
+  },
+  "sources": []
+ },
+ "wmwz7flbl84d": {
+  "food": [
+   "Roast chicken",
+   "Scallops",
+   "Fish in butter sauce",
+   "Comté"
+  ],
+  "abv": "12.5%",
+  "style": {
+   "profile": "Rich & oaked white",
+   "body": "medium",
+   "sweetness": "dry",
+   "acidity": "high",
+   "oak": "subtle"
+  },
+  "sources": []
+ },
+ "wmx0cd2po2b4": {
+  "food": [
+   "Aperitif",
+   "Anything a glass of fizz would go with"
+  ],
+  "abv": "0.5%",
+  "style": {
+   "profile": "Fresh & citrus fizz",
+   "body": "light",
+   "sweetness": "dry",
+   "acidity": "medium",
+   "oak": "none"
+  },
+  "sources": []
  }
 }
