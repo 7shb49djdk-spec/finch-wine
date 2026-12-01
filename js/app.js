@@ -501,7 +501,7 @@
         '<div class="install"><b>Put it on your phone</b><span><b>iPhone:</b> open this page in Safari, tap Share, then “Add to Home Screen”.</span><span><b>Android:</b> open it in Chrome, tap ⋮, then “Install app” or “Add to Home screen”.</span><button id="inst" class="btn primary" hidden>Install the app</button></div>' +
         '<p>Once it has been opened, the app works without a connection. When the list changes, the new version downloads the next time you open the app online, and a message offers to reload.</p>' +
         '<p>Your training progress is kept on this phone only. <button class="btn" id="reset" type="button" style="min-height:40px;margin-top:6px">Reset my progress</button></p>' +
-        '<p class="muted small">Questions about the list: ask Simon.</p></div>';
+        '<p class="muted small">This version: ' + esc(fmtDate(D.builtAt)) + '. Questions about the list: ask Simon.</p></div>';
     }
     return '<p class="eyebrow">Info</p><h1>Reference</h1><p class="lede">The house rules and the background to the list, to look up when you need it.</p>' +
       '<ul class="menu">' + REF.map(function (g) { return '<li><a href="#info-ref-' + g[0] + '"><b>' + esc(g[1]) + '</b><span>' + esc(g[2]) + '</span></a></li>'; }).join('') + '</ul>' +
@@ -885,7 +885,9 @@
   var installEvt = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').then(function (reg) {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      // look for a new version whenever the app comes back to the screen, not only when it is restarted
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) reg.update().catch(function () {}); });
       function offer(sw) { toast('The wine list has been updated.', 'Reload', function () { sw.postMessage('skipWaiting'); }); }
       if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
       reg.addEventListener('updatefound', function () {
